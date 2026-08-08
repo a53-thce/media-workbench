@@ -1,0 +1,13 @@
+{
+  "name": "media-workbench-server",
+  "version": "1.0.0",
+  "description": "自媒体创作工作台后端：每日 09:00 拉取真实播客并托管前端",
+  "private": true,
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

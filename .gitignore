@@ -1,0 +1,12 @@
+# 依赖（Render 部署时会 npm install 重新生成）
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# 本地杂项
+.DS_Store
+*.local
+.workbuddy/
+
+# 运行时生成的大文件（服务端会重新抓取，仓库里只留兜底快照即可）
+# data.json / videos.snapshot.json 保留，用作首次加载兜底

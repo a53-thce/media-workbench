@@ -1,0 +1,20 @@
+{
+  "name": "自媒体创作工作台",
+  "short_name": "创作工作台",
+  "description": "象牙白清新主题的自媒体创作与成长工作台：每日计划、播客精选、表达跟练、中医养生、针灸、读书、护肤、体重管理、学做菜、语音备忘录与灵感库。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
+  "icons": [
+    {
+      "src": "./assets/mascot.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

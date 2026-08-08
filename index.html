@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#faf7f0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="创作工作台" />
+  <title>自媒体创作工作台</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/mascot.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- 移动端遮罩 -->
+  <div id="scrim" class="scrim"></div>
+
+  <div class="app">
+    <!-- 侧栏导航 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="./assets/mascot.png" alt="芽芽" />
+        </div>
+        <div class="brand-text">
+          <strong>创作工作台</strong>
+          <span>自媒体 · 成长日记</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav"><!-- 由 app.js 渲染 --></nav>
+
+      <div class="sidebar-foot">
+        <button class="foot-btn" id="openCollections">★ 我的收藏</button>
+        <p class="foot-tip">象牙白 · 放松每一刻</p>
+      </div>
+    </aside>
+
+    <!-- 主区 -->
+    <main class="main">
+      <header class="topbar">
+        <button class="hamburger" id="hamburger" aria-label="菜单">☰</button>
+        <div class="topbar-title" id="topTitle">每日计划</div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="refreshBtn" title="刷新今日内容">⟳</button>
+        </div>
+      </header>
+
+      <section class="content" id="content"><!-- 动态渲染 --></section>
+    </main>
+  </div>
+
+  <!-- 收藏抽屉 -->
+  <div class="drawer" id="collectionsDrawer">
+    <div class="drawer-head">
+      <h3>★ 我的收藏夹</h3>
+      <button class="drawer-close" id="closeCollections">✕</button>
+    </div>
+    <div class="drawer-body" id="collectionsBody"></div>
+  </div>
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <!-- 浮动吉祥物 -->
+  <button class="mascot" id="mascot" title="戳戳芽芽" aria-label="吉祥物芽芽">
+    <img src="./assets/mascot.png" alt="芽芽" />
+    <span class="mascot-ring" aria-hidden="true"></span>
+  </button>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Render 一键部署配置 —— 自媒体创作工作台（含每日 09:00 自动更新后端）
+# 用法：把整个 workbench/ 推到 GitHub/GitLab 仓库，
+# 在 Render 控制台 New → Blueprint，连仓库选本文件即可自动创建服务。
+services:
+  - type: web
+    name: media-workbench
+    runtime: node
+    plan: free
+    region: oregon        # 可选：singapore 更贴近国内，但免费档 oregan 最稳
+    branch: main          # 改成你仓库的实际默认分支
+    buildCommand: "npm install"
+    startCommand: "node server/server.js"
+    healthCheckPath: "/"
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: TZ
+        value: "Asia/Shanghai"   # 让每日 09:00 按北京时间触发
+    autoDeploy: true
