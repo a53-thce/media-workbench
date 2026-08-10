@@ -88,6 +88,12 @@
       </div>
     </div>`;
   }
+  /** 小宇宙搜索链接（播客模块用）：跳到 xiaoyuzhoufm 站内搜索 */
+  function xyyHTML(title) {
+    if (!title) return "";
+    const q = encodeURIComponent(title);
+    return `<a class="xyy-search" href="https://www.xiaoyuzhoufm.com/search?q=${q}" target="_blank" rel="noopener">🔍 小宇宙搜「${esc(title)}」↗</a>`;
+  }
   /** 点击封面 → 就地替换为 iframe 播放器 */
   function playVideo(wrap) {
     if (!wrap || wrap.dataset.playing === "1") return;
@@ -369,7 +375,8 @@
     const label = (up.getMonth() + 1) + "月" + up.getDate() + "日 09:00";
     return `<div class="daily-badge">📅 每日 09:00 更新 · 已刷新（${label}）</div>`;
   }
-  function collectSection(sec, items, fields) {
+  function collectSection(sec, items, fields, opts) {
+    opts = opts || {};
     itemIndex = {};
     const list = rotate(items, seed());
     RENDER[sec] = () => {
@@ -385,6 +392,7 @@
           <button class="fav-btn ${on ? "on" : ""}" data-fav="${dKey}" title="收藏">${on ? "★" : "☆"}</button>
           <div class="cbody"><h3>${dItem[fields.title]}</h3>${subLine}<p>${dItem[fields.body]}</p></div>
           ${videoHTML(dItem[fields.title])}
+          ${opts.xiaoyuzhou ? xyyHTML(dItem[fields.title]) : ""}
           ${platHTML(dItem[fields.kw])}
         </div>`;
         gridList = list.filter(it => it !== dItem); // 当日推荐不在列表里重复
@@ -398,6 +406,7 @@
           <button class="fav-btn ${on ? "on" : ""}" data-fav="${key}" title="收藏">${on ? "★" : "☆"}</button>
           <div class="cbody"><h3>${it[fields.title]}</h3>${subLine}<p>${it[fields.body]}</p></div>
           ${videoHTML(it[fields.title])}
+          ${opts.xiaoyuzhou ? xyyHTML(it[fields.title]) : ""}
           ${platHTML(it[fields.kw])}
         </div>`;
       }).join("");
@@ -420,7 +429,7 @@
     };
   }
 
-  collectSection("podcast", D.PODCASTS, { title: "title", sub: "cat", body: "desc", kw: "kw", intro: "每天 9:00 为你精选经济 · 毛选 · 女性成长等热播，点卡片可跳各平台收听。" });
+  collectSection("podcast", D.PODCASTS, { title: "title", sub: "cat", body: "desc", kw: "kw", intro: "每天 9:00 为你精选经济 · 毛选 · 女性成长等热播，点卡片可跳各平台收听。" }, { xiaoyuzhou: true });
   collectSection("express", D.EXPRESS, { title: "title", sub: "scene", body: "text", kw: "kw", intro: "可背诵的小短篇，日常与职场都能直接拿来练嘴。点 ☆ 收藏常用篇目。" });
   collectSection("tcm", D.TCM, { title: "title", sub: "type", body: "body", kw: "kw", intro: "中医养生科普卡片：食疗 / 艾灸 / 作息。每张可收藏，兼容针灸查阅。" });
   collectSection("acup", D.ACUP, { title: "title", sub: "type", body: "body", kw: "kw", intro: "针灸穴位常识与基础理疗科普，内置 B站 / 抖音 / 小红书检索关键词。" });

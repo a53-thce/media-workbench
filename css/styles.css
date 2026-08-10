@@ -109,6 +109,15 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 }
 .platforms a:hover{background:var(--sage);color:#fff}
 
+/* 小宇宙搜索链接（播客模块，视频卡下方） */
+.xyy-search{
+  display:inline-flex;align-items:center;gap:4px;margin:9px 0 2px;
+  font-size:12px;padding:5px 11px;border-radius:20px;
+  background:linear-gradient(135deg,#7c5cff,#a78bfa);color:#fff;text-decoration:none;
+  box-shadow:0 2px 8px rgba(124,92,255,.28);transition:transform .12s ease,box-shadow .12s ease;
+}
+.xyy-search:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(124,92,255,.4);color:#fff}
+
 /* ===== 视频教程（B站内嵌播放） ===== */
 .vwrap{margin:11px 0 4px;border-radius:14px;overflow:hidden;background:var(--sage-soft);border:1px solid var(--line)}
 .vthumb{
