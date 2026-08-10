@@ -1,5 +1,5 @@
 /* 自媒体创作工作台 · Service Worker（离线外壳 + 可安装） */
-const CACHE = "smwb-v4";
+const CACHE = "smwb-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -29,18 +29,16 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;
   }
-  // 应用外壳：缓存优先，回写网络副本
+  // 应用外壳：网络优先 + 回写缓存（在线时永远拿最新代码；离线才用缓存兜底）
   if (e.request.method === "GET") {
     e.respondWith(
-      caches.match(e.request).then((hit) => {
-        const net = fetch(e.request).then((res) => {
-          if (res && res.status === 200 && res.type === "basic") {
-            const cp = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp));
-          }
-          return res;
-        }).catch(() => hit);
-        return hit || net;
-      })
+      fetch(e.request).then((res) => {
+        if (res && res.status === 200 && res.type === "basic") {
+          const cp = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, cp));
+        }
+        return res;
+      }).catch(() => caches.match(e.request))
     );
   }
 });
