@@ -406,17 +406,63 @@
   collectSection("skin", D.SKIN, { title: "title", sub: "type", body: "body", kw: "kw", intro: "护肤日常：步骤 / 肤质 / 换季 / 平价 / 避雷 / 成分，一篇看懂。" });
   collectSection("weight", D.WEIGHT, { title: "title", sub: "type", body: "body", kw: "kw", intro: "无节食 · 居家运动 · 饮食搭配 · 健康减脂，可持续才有效。" });
 
-  /* ---------- 学习模块（菜品做法，含"今日推荐料理" + 每天随机新菜） ---------- */
+  /* ---------- 学习模块（菜品做法，含"今日推荐料理" + 每天随机新菜 + 加载更多） ---------- */
   let cookShuffleSeed = null;   // null=按日期随机；非 null=手动"换一批"的随机种子
+  let cookShown = 18;           // 当前已展示的"非推荐"菜数量
   function getCookFeatured() {
     const today = new Date().toISOString().slice(0, 10);
-    return cookShuffleSeed ? D.getShuffledFoods(cookShuffleSeed, 12) : D.getDailyFoods(today, 12);
+    const full = D.FOODS.length;
+    return cookShuffleSeed ? D.getShuffledFoods(cookShuffleSeed, full) : D.getDailyFoods(today, full);
   }
-  function onCookShuffle() { cookShuffleSeed = (Math.random() * 1e9) | 0; renderCookOnly(); }
-  function onCookReset() { cookShuffleSeed = null; renderCookOnly(); }
+  function cookDailyHTML(d) {
+    return `<div class="card cook-card daily-card">
+      <span class="daily-ribbon">🌟 今日推荐料理</span>
+      <div class="cook-head" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+        <div><h3>${d.name}</h3><div class="meta">⏱ ${d.time} · ${cookShuffleSeed ? "随手给你挑的" : "今日随机为你挑的"}</div></div>
+        <span class="cook-arrow">▴</span>
+      </div>
+      ${videoHTML(d.name)}
+      <ol class="cook-steps" style="display:block;margin:10px 0 0;padding-left:20px">${d.steps.map(s => `<li style="margin:5px 0">${s}</li>`).join("")}</ol>
+      ${platHTML(d.kw)}
+    </div>`;
+  }
+  function cookCardHTML(f, i) {
+    return `<div class="card cook-card" data-i="${i}">
+      <div class="cook-head" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+        <div><h3>${f.name}</h3><div class="meta">⏱ ${f.time} · 快手菜</div></div>
+        <span class="cook-arrow">▾</span>
+      </div>
+      ${videoHTML(f.name)}
+      <ol class="cook-steps" style="display:none;margin:10px 0 0;padding-left:20px">${f.steps.map(s => `<li style="margin:5px 0">${s}</li>`).join("")}</ol>
+      ${platHTML(f.kw)}
+    </div>`;
+  }
+  function onCookShuffle() { cookShuffleSeed = (Math.random() * 1e9) | 0; cookShown = 18; renderCookOnly(); }
+  function onCookReset() { cookShuffleSeed = null; cookShown = 18; renderCookOnly(); }
+  function onCookLoadMore() {
+    const c = document.getElementById("cook"); if (!c) return;
+    const grid = $("#cookGrid", c); if (!grid) return;
+    const featured = getCookFeatured();
+    const start = 1 + cookShown;
+    cookShown += 18;
+    const end = Math.min(1 + cookShown, featured.length);
+    for (let k = start; k < end; k++) {
+      const wrap = document.createElement("div");
+      wrap.innerHTML = cookCardHTML(featured[k], k - 1);
+      grid.appendChild(wrap.firstElementChild);
+    }
+    const moreBtn = $("#cookMore", c);
+    if ((1 + cookShown) >= featured.length) {
+      const tail = moreBtn ? moreBtn.parentElement : null;
+      if (tail) tail.outerHTML = `<p class="section-sub" style="text-align:center;margin:16px 0">已经到底啦，共 ${featured.length} 道美食 🍽</p>`;
+    } else if (moreBtn) {
+      moreBtn.textContent = `⬇ 加载更多美食（还有 ${featured.length - 1 - cookShown} 道）`;
+    }
+  }
   function bindCookShuffle(c) {
     const sh = $("#cookShuffle", c); if (sh) sh.onclick = onCookShuffle;
     const rs = $("#cookReset", c); if (rs) rs.onclick = onCookReset;
+    const lm = $("#cookMore", c); if (lm) lm.onclick = onCookLoadMore;
   }
   function renderCookOnly() {
     const c = document.getElementById("cook");
@@ -427,34 +473,19 @@
   RENDER.cook = () => {
     const featured = getCookFeatured();
     const d = featured[0];
-    const dailyHTML = `<div class="card cook-card daily-card">
-      <span class="daily-ribbon">🌟 今日推荐料理</span>
-      <div class="cook-head" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
-        <div><h3>${d.name}</h3><div class="meta">⏱ ${d.time} · ${cookShuffleSeed ? "随手给你挑的" : "今日随机为你挑的"}</div></div>
-        <span class="cook-arrow">▴</span>
-      </div>
-      ${videoHTML(d.name)}
-      <ol class="cook-steps" style="display:block;margin:10px 0 0;padding-left:20px">${d.steps.map(s => `<li style="margin:5px 0">${s}</li>`).join("")}</ol>
-      ${platHTML(d.kw)}
-    </div>`;
-    const rest = featured.slice(1);
+    const rest = featured.slice(1, 1 + cookShown);
+    const hasMore = (1 + cookShown) < featured.length;
     const bar = `<div class="cook-bar">
         <button class="cook-shuffle" id="cookShuffle" type="button">🎲 换一批新美食</button>
         ${cookShuffleSeed ? `<button class="cook-shuffle ghost" id="cookReset" type="button">🌞 回到今日</button>` : ""}
       </div>`;
+    const moreBar = hasMore
+      ? `<div class="cook-more"><button class="cook-loadmore" id="cookMore" type="button">⬇ 加载更多美食（还有 ${featured.length - 1 - cookShown} 道）</button></div>`
+      : `<p class="section-sub" style="text-align:center;margin:16px 0">已经到底啦，共 ${featured.length} 道美食 🍽</p>`;
     return dailyBadge() +
-      `<p class="section-sub">零基础上手 · 家常快手美食 🍳 每道菜都配了 B站真实教程视频，点 ▶ 就能边看边学。今天共 ${featured.length} 道，每天自动换一批新菜。</p>` +
-      bar + dailyHTML +
-      `<div class="grid">` + rest.map((f, i) => `
-        <div class="card cook-card" data-i="${i}">
-          <div class="cook-head" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
-            <div><h3>${f.name}</h3><div class="meta">⏱ ${f.time} · 快手菜</div></div>
-            <span class="cook-arrow">▾</span>
-          </div>
-          ${videoHTML(f.name)}
-          <ol class="cook-steps" style="display:none;margin:10px 0 0;padding-left:20px">${f.steps.map(s => `<li style="margin:5px 0">${s}</li>`).join("")}</ol>
-          ${platHTML(f.kw)}
-        </div>`).join("") + `</div>`;
+      `<p class="section-sub">零基础上手 · 家常快手美食 🍳 每道菜都配了 B站真实教程视频，点 ▶ 就能边看边学。今日共 ${featured.length} 道，已显示 ${rest.length + 1} 道。</p>` +
+      bar + cookDailyHTML(d) +
+      `<div class="grid" id="cookGrid">` + rest.map((f, i) => cookCardHTML(f, i)).join("") + `</div>` + moreBar;
   };
   BIND.cook = (c) => {
     c.addEventListener("click", (e) => {

@@ -1,51 +1,74 @@
 /* 抓取每道菜的 B 站真实教程视频（一次性脚本 / 也可被后端复用） */
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+const crypto = require("crypto");
 
-async function getCookie() {
-  try {
-    const r = await fetch("https://www.bilibili.com/", { headers: { "User-Agent": UA } });
-    const sc = r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get("set-cookie")];
-    return (sc || []).filter(Boolean).map(s => s.split(";")[0]).join("; ");
-  } catch (e) { return ""; }
-}
+/* ===== 抓取策略 =====
+ * B站 JSON 搜索接口（/x/web-interface/search/type）现在对服务端请求强风控，
+ * 直接返回拦截页。改用：抓「搜索结果网页」HTML 解析候选 BV + 标题，
+ * 再对选中的 BV 调 view 接口（/x/web-interface/view，无需签名/登录）取元数据。
+ * 两者都不需要 cookie。 */
 
 const clean = s => String(s || "").replace(/<[^>]+>/g, "").replace(/&quot;/g, "\u201d").replace(/&amp;/g, "&");
 const toSec = (d) => {
   const p = String(d || "0:0").split(":").map(n => parseInt(n) || 0);
   return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1];
 };
+const fmtDur = (sec) => { sec = parseInt(sec) || 0; const m = Math.floor(sec / 60); const s = sec % 60; return m + ":" + String(s).padStart(2, "0"); };
 /* 明显不是"单菜教程"的内容，排除掉 */
 const BAD = [/第\s*\d+\s*期/, /四菜一汤/, /合集/, /vlog/i, /直播回放/, /挑战/, /吃播/, /探店/];
 
-/** 搜索 B 站视频；must=标题必须命中的关键词之一 */
-async function searchBili(keyword, cookie, must) {
-  const url = "https://api.bilibili.com/x/web-interface/search/type?search_type=video&keyword="
-    + encodeURIComponent(keyword) + "&page=1&order=click";
+/** 调 view 接口取单个视频元数据（可用，无需签名） */
+async function getView(bvid) {
   try {
-    const r = await fetch(url, { headers: { "User-Agent": UA, Referer: "https://www.bilibili.com/", Cookie: cookie } });
+    const r = await fetch("https://api.bilibili.com/x/web-interface/view?bvid=" + bvid, {
+      headers: { "User-Agent": UA, Referer: "https://www.bilibili.com/" },
+    });
     const j = await r.json();
-    if (j.code !== 0 || !j.data || !Array.isArray(j.data.result)) return null;
-    let list = j.data.result
-      .filter(v => v.bvid && v.play > 10000)
-      .filter(v => { const s = toSec(v.duration); return s >= 40 && s <= 1200; })  // 40秒~20分钟
-      .map(v => ({ ...v, _t: clean(v.title) }))
-      .filter(v => !BAD.some(re => re.test(v._t)));
-    if (must && must.length) {
-      const hit = list.filter(v => must.some(m => v._t.includes(m)));
-      if (hit.length) list = hit; else return null;   // 命中不了就判定失败，交给下一个候选词
-    }
-    if (!list.length) return null;
-    list.sort((a, b) => b.play - a.play);
-    const v = list[0];
+    if (j.code !== 0 || !j.data) return null;
+    const d = j.data;
     return {
-      bvid: v.bvid,
-      title: v._t,
-      author: clean(v.author),
-      play: v.play,
-      duration: v.duration,
-      cover: (v.pic || "").replace(/^http:/, "https:").replace(/^\/\//, "https://"),
+      bvid,
+      title: clean(d.title),
+      author: clean(d.owner && d.owner.name),
+      play: (d.stat && d.stat.view) || 0,
+      duration: d.duration ? fmtDur(d.duration) : "",
+      cover: (d.pic || "").replace(/^http:/, "https:").replace(/^\/\//, "https://"),
     };
   } catch (e) { return null; }
+}
+
+/** 抓搜索网页 HTML，解析候选 BV + 标题（绕过被风控的 JSON 搜索接口） */
+async function searchBili(keyword, must) {
+  const url = "https://search.bilibili.com/all?keyword=" + encodeURIComponent(keyword);
+  let html;
+  try {
+    const r = await fetch(url, { headers: { "User-Agent": UA, Referer: "https://www.bilibili.com/" } });
+    html = await r.text();
+  } catch (e) { return null; }
+  // 候选 BV（去重，保持顺序）
+  const bvids = [];
+  for (const m of html.matchAll(/www\.bilibili\.com\/video\/(BV[0-9A-Za-z]+)/g)) {
+    if (!bvids.includes(m[1])) bvids.push(m[1]);
+  }
+  // 标题（来自卡片 h3 的 title 属性）
+  const titles = [...html.matchAll(/bili-video-card__info--tit" title="([^"]*)"/g)].map(m => clean(m[1]));
+  const cards = bvids.map((bvid, i) => ({ bvid, title: titles[i] || "" }));
+  let list = cards.filter(v => v.title && !BAD.some(re => re.test(v.title)));
+  if (must && must.length) {
+    const hit = list.filter(v => must.some(mm => v.title.includes(mm)));
+    if (hit.length) list = hit; else return null;   // 命中不了就判定失败，交给下一个候选词
+  }
+  if (!list.length) return null;
+  // 逐个取元数据（view 接口可用），按时长/播放量筛选，取首个合格
+  for (let k = 0; k < Math.min(list.length, 6); k++) {
+    const meta = await getView(list[k].bvid);
+    if (!meta) continue;
+    const sec = toSec(meta.duration);
+    if (sec < 40 || sec > 1200) continue;       // 40秒~20分钟
+    if (!(meta.play > 10000)) continue;
+    return meta;
+  }
+  return null;
 }
 
 /** 每道菜：多个候选搜索词 + 标题必含词，依次尝试直到命中 */
@@ -84,30 +107,37 @@ const DISH_RULES = {
 };
 
 /** 抓取单道菜：按候选词依次尝试 */
-async function fetchDishVideo(name, cookie) {
+async function fetchDishVideo(name) {
   const rule = DISH_RULES[name] || { q: [name + " 家常做法"], must: [name] };
   for (const q of rule.q) {
-    const v = await searchBili(q, cookie, rule.must);
+    const v = await searchBili(q, rule.must);
     if (v) return v;
-    await new Promise(r => setTimeout(r, 500));
+    await new Promise(r => setTimeout(r, 600));
   }
   // 最后放宽：不校验必含词
-  return await searchBili(rule.q[0], cookie, null);
+  return await searchBili(rule.q[0], null);
 }
 
 async function fetchAllVideos(names) {
-  const cookie = await getCookie();
   const out = {};
-  for (const name of names) {
-    const v = await fetchDishVideo(name, cookie);
-    out[name] = v;
-    console.error(`${name}\t${v ? v.bvid + " | " + v.title + " | " + v.author + " | " + v.play : "未找到"}`);
-    await new Promise(r => setTimeout(r, 600)); // 温柔一点，避免限流
+  let i = 0;
+  const CONC = 2;
+  async function worker() {
+    while (i < names.length) {
+      const idx = i++;
+      const name = names[idx];
+      let v = await fetchDishVideo(name);
+      if (!v) { await new Promise(r => setTimeout(r, 1000)); v = await fetchDishVideo(name); } // 失败重试一次
+      out[name] = v;
+      console.error(`${name}\t${v ? v.bvid + " | " + v.title + " | " + v.author + " | " + v.play : "未找到"}`);
+      await new Promise(r => setTimeout(r, 1000)); // 温柔一点，避免限流
+    }
   }
+  await Promise.all(Array.from({ length: CONC }, worker));
   return out;
 }
 
-module.exports = { searchBili, getCookie, fetchAllVideos, fetchDishVideo, DISH_RULES };
+module.exports = { searchBili, getView, fetchAllVideos, fetchDishVideo, DISH_RULES };
 
 /* 直接运行时：抓取 data.js 中所有菜品的视频，输出 JSON 到 stdout */
 if (require.main === module) {
