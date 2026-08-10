@@ -7,7 +7,7 @@ services:
     runtime: node
     plan: free
     region: oregon        # 可选：singapore 更贴近国内，但免费档 oregan 最稳
-    branch: main          # 改成你仓库的实际默认分支
+    branch: master         # 与本地 git 默认分支一致
     buildCommand: "npm install"
     startCommand: "node server/server.js"
     healthCheckPath: "/"
@@ -17,3 +17,5 @@ services:
       - key: TZ
         value: "Asia/Shanghai"   # 让每日 09:00 按北京时间触发
     autoDeploy: true
+# 注意：Render 免费档会在 15 分钟无访问后休眠，导致每日 09:00 cron 不触发。
+# 建议用免费保活服务（如 UptimeRobot / cron-job.org）每 10~15 分钟 GET 一次你的服务首页，保持常驻。
