@@ -102,6 +102,7 @@ async function buildData() {
     WEIGHT: FALLBACK.WEIGHT,
     FOODS: FALLBACK.FOODS,
     FOOD_VIDEOS: foodVideos,         // 学习模块：每道菜的 B 站真实教程视频
+    VIDEOS: FALLBACK.VIDEOS || {},   // 播客/表达/中医/针灸/读书/护肤/体重 各模块的视频卡（内置快照，稳定无需每日抓）
     QUOTES: FALLBACK.QUOTES,
     DAILY: FALLBACK.getDaily(key),   // 今日推荐：表达/中医/针灸/学菜/护肤 每日 09:00 轮换
     updatedAt,

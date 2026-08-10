@@ -70,7 +70,8 @@
   }
   /** 视频卡：封面 + ▶，点击就地内嵌 B站播放器 */
   function videoHTML(name) {
-    const v = (D.FOOD_VIDEOS || {})[name];
+    if (!name) return "";
+    const v = (D.VIDEOS && D.VIDEOS[name]) || (D.FOOD_VIDEOS && D.FOOD_VIDEOS[name]) || null;
     if (!v || !v.bvid) return "";
     const cover = v.cover ? esc(v.cover) + "@672w_378h_1c.webp" : "";
     return `<div class="vwrap" data-bvid="${esc(v.bvid)}">
@@ -383,6 +384,7 @@
           <span class="daily-ribbon">🌟 今日推荐</span>
           <button class="fav-btn ${on ? "on" : ""}" data-fav="${dKey}" title="收藏">${on ? "★" : "☆"}</button>
           <div class="cbody"><h3>${dItem[fields.title]}</h3>${subLine}<p>${dItem[fields.body]}</p></div>
+          ${videoHTML(dItem[fields.title])}
           ${platHTML(dItem[fields.kw])}
         </div>`;
         gridList = list.filter(it => it !== dItem); // 当日推荐不在列表里重复
@@ -395,6 +397,7 @@
         return `<div class="card collect-card">
           <button class="fav-btn ${on ? "on" : ""}" data-fav="${key}" title="收藏">${on ? "★" : "☆"}</button>
           <div class="cbody"><h3>${it[fields.title]}</h3>${subLine}<p>${it[fields.body]}</p></div>
+          ${videoHTML(it[fields.title])}
           ${platHTML(it[fields.kw])}
         </div>`;
       }).join("");
@@ -404,6 +407,8 @@
     };
     BIND[sec] = (c) => {
       c.addEventListener("click", (e) => {
+        const thumb = e.target.closest(".vthumb");
+        if (thumb) { playVideo(thumb.closest(".vwrap")); return; }
         const fb = e.target.closest("[data-fav]"); if (!fb) return;
         const key = fb.dataset.fav;
         if (collections[key]) { delete collections[key]; toast("已取消收藏"); }
@@ -913,6 +918,10 @@
         if (j.FOOD_VIDEOS && Object.keys(j.FOOD_VIDEOS).length) {
           // 后端每日抓的新视频优先，缺失的用内置快照补齐
           D.FOOD_VIDEOS = Object.assign({}, D.FOOD_VIDEOS || {}, j.FOOD_VIDEOS);
+        }
+        if (j.VIDEOS && Object.keys(j.VIDEOS).length) {
+          // 各内容模块（播客/表达/中医/针灸/读书/护肤/体重）的视频，后端抓的优先
+          D.VIDEOS = Object.assign({}, D.VIDEOS || {}, j.VIDEOS);
         }
         if (j.updatedAt) D.updatedAt = j.updatedAt;
         if (j.__live) window.__liveData = true;

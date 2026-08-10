@@ -9471,5 +9471,535 @@
     }
   },
   "updatedAt": "2026-08-10T01:00:00.000Z",
-  "__live": true
+  "__live": true,
+  "VIDEOS": {
+    "声动早咖啡": {
+      "bvid": "BV1km411d7TB",
+      "title": "3月8日咖啡豆｜三星苹果竞相入局，智能戒指为何成为科技巨头的「新宠」？",
+      "author": "声动早咖啡",
+      "play": 10323,
+      "duration": "16:05",
+      "cover": "https://i2.hdslb.com/bfs/archive/9f5714afcec9db64da69dc229a4009339f6d2b92.jpg"
+    },
+    "商业就是这样": {
+      "bvid": "BV133uP69E3m",
+      "title": "理财者特朗普：怎样一年赚到24亿美元？",
+      "author": "破壁狗",
+      "play": 258127,
+      "duration": "14:17",
+      "cover": "https://i0.hdslb.com/bfs/archive/7dcd9c1e1139cbb1b99346f02a19d265ef60346a.jpg"
+    },
+    "组织进化论": {
+      "bvid": "BV1R54y127rZ",
+      "title": "人体四大基本组织（上皮组织 结缔组织 肌组织神经组织）",
+      "author": "实验派",
+      "play": 64078,
+      "duration": "6:21",
+      "cover": "https://i0.hdslb.com/bfs/archive/5c38febe6b2f43c27f6e93080a2100d5ebe6fb9b.jpg"
+    },
+    "读毛选的年轻人": {
+      "bvid": "BV1Nf4y127qU",
+      "title": "《毛选》说：我们要把朋友搞的多多的，把敌人搞的少少的",
+      "author": "三伢zi",
+      "play": 12859,
+      "duration": "7:24",
+      "cover": "https://i1.hdslb.com/bfs/archive/1505ad54fc9a3b631ab7210bbfc38dddea85393a.jpg"
+    },
+    "毛选共读会": {
+      "bvid": "BV1Nf4y127qU",
+      "title": "《毛选》说：我们要把朋友搞的多多的，把敌人搞的少少的",
+      "author": "三伢zi",
+      "play": 12859,
+      "duration": "7:24",
+      "cover": "https://i1.hdslb.com/bfs/archive/1505ad54fc9a3b631ab7210bbfc38dddea85393a.jpg"
+    },
+    "精灵胶囊": {
+      "bvid": "BV1dJ4m1373u",
+      "title": "精灵胶囊不够用？获取途径总结！",
+      "author": "十二今天也很可爱",
+      "play": 10091,
+      "duration": "2:05",
+      "cover": "https://i1.hdslb.com/bfs/archive/8a714808eaeac6e0744e724c269b618630f92486.jpg"
+    },
+    "自我进化论": {
+      "bvid": "BV1iSxmzyEZy",
+      "title": "自我进化论｜No.67:看见自己的独立与强大，也看见自己的脆弱与伤疤",
+      "author": "忆青玉",
+      "play": 24002,
+      "duration": "9:06",
+      "cover": "https://i2.hdslb.com/bfs/archive/3454cf18cd119c35b13f085b4bf97ac4661b4489.jpg"
+    },
+    "甜辣话语权": {
+      "bvid": "BV1rpu36bEkY",
+      "title": "人民网：用“Token”还是“词元”，事关科技话语权【OO锐评】",
+      "author": "沉默的羔丸voov",
+      "play": 138653,
+      "duration": "19:04",
+      "cover": "https://i2.hdslb.com/bfs/archive/85ebdf45b96ab4c275762d91ff4845cf9156f01c.jpg"
+    },
+    "不合时宜": {
+      "bvid": "BV1sFNJ6kEHF",
+      "title": "【三重谋杀时光：不合时宜】Murder time trio：anachronism phase2 OST-002",
+      "author": "可能事xipr",
+      "play": 10834,
+      "duration": "4:45",
+      "cover": "https://i2.hdslb.com/bfs/archive/e75c0a2eea692a640bbb37c1db38aa6f4c2b1940.jpg"
+    },
+    "开场破冰（日常）": {
+      "bvid": "BV1wvazzyEMd",
+      "title": "三句万能开场破冰金句",
+      "author": "是你的安佳佳呀",
+      "play": 12958,
+      "duration": "4:22",
+      "cover": "https://i2.hdslb.com/bfs/archive/2353caad6cd0572c7ae0ae412b9f51ed714f5e69.jpg"
+    },
+    "赞美他人（日常）": {
+      "bvid": "BV1PBug68EhR",
+      "title": "如何高情商和女生对话",
+      "author": "其实我是超级小孩",
+      "play": 1165858,
+      "duration": "0:51",
+      "cover": "https://i0.hdslb.com/bfs/archive/4339c23eec21a8e7d7a3ae0010216ced4ed25596.jpg"
+    },
+    "拒绝不尴尬（职场）": {
+      "bvid": "BV1C34y1V7bz",
+      "title": "3种不动声色拒绝别人的高级话术",
+      "author": "ZXD路",
+      "play": 17110,
+      "duration": "3:19",
+      "cover": "https://i2.hdslb.com/bfs/archive/d4f7413ce5a69e3378e4470566ea7b13cf8076e7.jpg"
+    },
+    "汇报开场（职场）": {
+      "bvid": "BV1hREr6HEwq",
+      "title": "工作汇报才是顶级向上管理",
+      "author": "职场教练佳颖",
+      "play": 49704,
+      "duration": "3:39",
+      "cover": "https://i0.hdslb.com/bfs/archive/8bded4a8719efd673b00777df2c7b105cf5f10bc.jpg"
+    },
+    "情绪安抚（日常）": {
+      "bvid": "BV1tPFQzrE26",
+      "title": "正确且高效安慰人的流程 2.0",
+      "author": "爱戏剧的柏拉图",
+      "play": 1629194,
+      "duration": "3:32",
+      "cover": "https://i2.hdslb.com/bfs/archive/0b309ba32e4176672a12ed8de7adedf8adc0a4f6.jpg"
+    },
+    "自我介绍（职场）": {
+      "bvid": "BV1yAtCz7EKQ",
+      "title": "[新V自我介绍] 你可能不认识我，但是仅需要2个币就能带走哦",
+      "author": "小芙绫",
+      "play": 29619,
+      "duration": "1:55",
+      "cover": "https://i1.hdslb.com/bfs/archive/5057602c58cfdfe8aff18f5fb69abc38909b188b.jpg"
+    },
+    "金句收尾（通用）": {
+      "bvid": "BV1vf5VznENg",
+      "title": "那些足以封神的告别语",
+      "author": "竹下小布",
+      "play": 211858,
+      "duration": "2:02",
+      "cover": "https://i2.hdslb.com/bfs/archive/f7dc14c99b544c8e0784c7931c21fe3a94263d71.jpg"
+    },
+    "观点表达（通用）": {
+      "bvid": "BV1wXE76iENr",
+      "title": "公务员考试：一套省考双科85+的实战方法论，你直接复制粘贴就行！！",
+      "author": "爱吃芝士的阿胭",
+      "play": 157730,
+      "duration": "7:48",
+      "cover": "https://i1.hdslb.com/bfs/archive/534fd9070a43730e66406ab00453705505014f4b.jpg"
+    },
+    "即兴开场（通用）": {
+      "bvid": "BV1FK411j71C",
+      "title": "【双语 | TED演讲】演讲结构：如何成为出色的演讲者？",
+      "author": "TED精选Live",
+      "play": 30249,
+      "duration": "18:12",
+      "cover": "https://i0.hdslb.com/bfs/archive/164b4f095131fa0e34aab586e00f9945cd164496.jpg"
+    },
+    "真诚感谢（日常）": {
+      "bvid": "BV1Wo4y177Ti",
+      "title": "【一起来赶稿】乙方画手接稿话术分享",
+      "author": "甘梅鼠条",
+      "play": 65409,
+      "duration": "2:44",
+      "cover": "https://i0.hdslb.com/bfs/archive/50b4e6741ccb4eb2a99bf154b0b31da2481d9d08.jpg"
+    },
+    "应对质疑（职场）": {
+      "bvid": "BV1xJ4m1P7zk",
+      "title": "「只有一人说真话」两步秒杀法🔥",
+      "author": "小野学政治",
+      "play": 51214,
+      "duration": "1:23",
+      "cover": "https://i1.hdslb.com/bfs/archive/eb2caf2e6d1b212e8d0d3552b293fec9ca7d47a1.jpg"
+    },
+    "晨起一杯温姜水": {
+      "bvid": "BV1eX4y1V7rm",
+      "title": "常喝生姜水好处多，但身体如果有这些症状，建议谨慎食用！",
+      "author": "张榜医生",
+      "play": 29469,
+      "duration": "2:22",
+      "cover": "https://i2.hdslb.com/bfs/archive/33954f3c88bee9ebbe014760f1f67044fae49209.jpg"
+    },
+    "红枣桂圆安神粥": {
+      "bvid": "BV1va411C7bT",
+      "title": "谁能想到嘎嘣脆的养生红枣做起来这么简单呢？谁不爱这种低脂养生的解馋零食？",
+      "author": "我是姚早早",
+      "play": 13773,
+      "duration": "1:05",
+      "cover": "https://i0.hdslb.com/bfs/archive/da9e1cb4ce1ac7cbb8db9602e864250699c526c3.jpg"
+    },
+    "足三里艾灸": {
+      "bvid": "BV19i421f7rv",
+      "title": "足三里百分之九可能会找偏，三个方法总会成功",
+      "author": "艾福慢养",
+      "play": 152116,
+      "duration": "4:13",
+      "cover": "https://i0.hdslb.com/bfs/archive/9da3315e006c674e235c325b81994dd3959b187a.jpg"
+    },
+    "关元穴温补": {
+      "bvid": "BV1at4y1N7JJ",
+      "title": "灸关元穴第七天反馈，我的实践加上倪海厦老师的视频同步练习",
+      "author": "我才是学神",
+      "play": 71039,
+      "duration": "6:13",
+      "cover": "https://i1.hdslb.com/bfs/archive/099e97bf63374df681c0a656f65f338192ab7ec3.jpg"
+    },
+    "子时前入睡": {
+      "bvid": "BV1bjyMBSEfZ",
+      "title": "熬夜的你～用3天吧作息调整到23:00-6:00",
+      "author": "Kai生命使用手册",
+      "play": 286511,
+      "duration": "3:02",
+      "cover": "https://i2.hdslb.com/bfs/archive/1e11754287d028e13eef6bfc335a69f40bc3916f.jpg"
+    },
+    "午时小憩养心": {
+      "bvid": "BV1Lu4y1R79c",
+      "title": "军训午休、晚间正确晒后修护流程❗️",
+      "author": "董小眨",
+      "play": 51458,
+      "duration": "3:27",
+      "cover": "https://i2.hdslb.com/bfs/archive/0cd99c92e23b4334562312914acf4cac88ef7517.jpg"
+    },
+    "睡前泡脚方": {
+      "bvid": "BV1Rx421D7EG",
+      "title": "倪师：每天坚持泡脚的好处 坚持下来！！！",
+      "author": "五爷的鱼",
+      "play": 16015,
+      "duration": "2:59",
+      "cover": "https://i0.hdslb.com/bfs/archive/079f2888547481d514b6c95980120a03dbee08f2.jpg"
+    },
+    "四季饮食顺时": {
+      "bvid": "BV1W24y197zT",
+      "title": "饭后多久才能运动？消化系统 | 胃排空机制 | 饭后运动",
+      "author": "混合juice",
+      "play": 94946,
+      "duration": "3:29",
+      "cover": "https://i1.hdslb.com/bfs/archive/a55f8422cfff120368c9a86e051daa5da4d3144a.jpg"
+    },
+    "山药薏米祛湿": {
+      "bvid": "BV1pJ411H7Nf",
+      "title": "【山药薏米粥】药膳丨一碗山药薏米粥，既能除却冬日湿寒之气，也能驱除夏日邪热之气。",
+      "author": "药膳物语",
+      "play": 10023,
+      "duration": "3:29",
+      "cover": "https://i2.hdslb.com/bfs/archive/b6643cec4ca0074612fe4edf3968f65ed7107bfb.jpg"
+    },
+    "三阴交调经": {
+      "bvid": "BV1N84y1v7Cg",
+      "title": "第8天，灸三阴交(足太阴脾经)，今天按了下疼的厉害，可能是脾虚了，灸一灸！",
+      "author": "yupzhai",
+      "play": 10857,
+      "duration": "5:01",
+      "cover": "https://i1.hdslb.com/bfs/archive/e1bdd83addef6cfb564abe8535079758e3550c67.jpg"
+    },
+    "早睡养肝血": {
+      "bvid": "BV1Zm4y1d7Hu",
+      "title": "24小时最健康的养生表！！顺时养生！",
+      "author": "Nanyueeeeeee",
+      "play": 157986,
+      "duration": "5:32",
+      "cover": "https://i2.hdslb.com/bfs/archive/e29e1bc621de2b9074ec8bb858e3db9b51f811a2.jpg"
+    },
+    "合谷穴 · 头面总汇": {
+      "bvid": "BV12hA6eREto",
+      "title": "【针合谷穴】【针灸】【郭廷英老师】【针灸临床操作】49",
+      "author": "颐和中医",
+      "play": 50381,
+      "duration": "8:00",
+      "cover": "https://i2.hdslb.com/bfs/archive/be6aca042e26cb1a2256d30addd2cbdfa448a813.jpg"
+    },
+    "内关穴 · 宁心安神": {
+      "bvid": "BV1Yd4y1d7wB",
+      "title": "内关穴的定位和功效",
+      "author": "中医小丸子",
+      "play": 164764,
+      "duration": "2:05",
+      "cover": "https://i1.hdslb.com/bfs/archive/e5f314cacc1249f896d6d793be7779591e8c7dd8.jpg"
+    },
+    "太冲穴 · 疏肝理气": {
+      "bvid": "BV1o84y1D7CC",
+      "title": "‘养老’穴针刺现场",
+      "author": "儒医书生",
+      "play": 13410,
+      "duration": "1:17",
+      "cover": "https://i0.hdslb.com/bfs/archive/57f5bde2459836502c721735b03852ad2a9d8a55.jpg"
+    },
+    "艾灸基础 · 温和灸": {
+      "bvid": "BV1jV4y1r7zX",
+      "title": "中医技能操作-温和灸",
+      "author": "小和学医记",
+      "play": 15138,
+      "duration": "1:48",
+      "cover": "https://i0.hdslb.com/bfs/archive/a2e17de6e429b9450e342e5d07506aa0d348a6fc.jpg"
+    },
+    "拔罐常识 · 祛湿通络": {
+      "bvid": "BV1eM4y1r7K8",
+      "title": "火龙罐舒筋通络，蓄养阳气，热量从后背往全身扩散",
+      "author": "小宁宁头头",
+      "play": 56533,
+      "duration": "7:06",
+      "cover": "https://i2.hdslb.com/bfs/archive/c0e5449493cca64f4049592df35feb3aa4710954.jpg"
+    },
+    "刮痧入门 · 解表退热": {
+      "bvid": "BV1DYuDzNEYS",
+      "title": "刮痧",
+      "author": "pphdzhang",
+      "play": 14771,
+      "duration": "8:20",
+      "cover": "https://i1.hdslb.com/bfs/archive/a19fbeef190b9ec411b02452f31a71e1facac935.jpg"
+    },
+    "百会穴 · 提神醒脑": {
+      "bvid": "BV1er4y1q781",
+      "title": "百会穴，这样定位",
+      "author": "祝由先生",
+      "play": 39480,
+      "duration": "1:40",
+      "cover": "https://i2.hdslb.com/bfs/archive/28d4b51830515c202ca54eaa2c75394685a38163.png"
+    },
+    "足三里 · 强健脾胃": {
+      "bvid": "BV1NkxaeREnW",
+      "title": "郭老通乳一针足三里",
+      "author": "春风馆",
+      "play": 47483,
+      "duration": "3:47",
+      "cover": "https://i1.hdslb.com/bfs/archive/d7e9dd99cd2024ee3c622a66ce74768f4b0f559a.jpg"
+    },
+    "风池穴 · 驱风解表": {
+      "bvid": "BV1mJ411J7Se",
+      "title": "每日一穴——风池穴",
+      "author": "中国中医药出版社",
+      "play": 153076,
+      "duration": "7:01",
+      "cover": "https://i2.hdslb.com/bfs/archive/e2afd1eb3a0f6900b5f4fe99224917bcc44e6268.jpg"
+    },
+    "耳穴压豆 · 助眠": {
+      "bvid": "BV1pc411D71m",
+      "title": "耳穴压豆操作科普",
+      "author": "adrownedcactus",
+      "play": 36252,
+      "duration": "6:17",
+      "cover": "https://i0.hdslb.com/bfs/archive/ac5d37f5f4944e6dc66cd9611f40962915b91fda.jpg"
+    },
+    "万历十五年": {
+      "bvid": "BV1bMjF6REqs",
+      "title": "贾宝玉式的人生困局：明明是灵气型选手，却偏偏被逼着走一条“稳定”的路",
+      "author": "问道朱先生",
+      "play": 20677,
+      "duration": "6:51",
+      "cover": "https://i2.hdslb.com/bfs/archive/b748b2483ec8150f88532944f65394ee2eb237bd.jpg"
+    },
+    "中国历代政治得失": {
+      "bvid": "BV1devHBGE8z",
+      "title": "【高考干货分享】摆正学习思路，只抄分数近道！",
+      "author": "我是橙子学姐",
+      "play": 10809634,
+      "duration": "5:20",
+      "cover": "https://i2.hdslb.com/bfs/archive/00db67e4d624fbc690d27229a87637d75d9c9619.jpg"
+    },
+    "置身事内": {
+      "bvid": "BV1gfLC62EVH",
+      "title": "如何用短短五天玩转量化投资，成为第二个巴菲特",
+      "author": "量化朱先森",
+      "play": 404019,
+      "duration": "2:45",
+      "cover": "https://i1.hdslb.com/bfs/archive/21f607126ae80987c18a0784e278e26c1ae92885.jpg"
+    },
+    "乡土中国": {
+      "bvid": "BV1mauH6AEYR",
+      "title": "乡土中国",
+      "author": "夏摇柳ex",
+      "play": 615774,
+      "duration": "4:38",
+      "cover": "https://i0.hdslb.com/bfs/archive/da1aba7e92cc6122c761c4d029b3a5101e45f6f3.jpg"
+    },
+    "人类简史": {
+      "bvid": "BV1Qm411R7kv",
+      "title": "读书15年，我想推荐这10本书 | 恨不得一口气读完的宝藏书目",
+      "author": "爱讲课的赵千梦",
+      "play": 868741,
+      "duration": "11:14",
+      "cover": "https://i2.hdslb.com/bfs/archive/5ddac70cee08271613371269cdb80f1ad6be204d.jpg"
+    },
+    "枪炮、病菌与钢铁": {
+      "bvid": "BV1devHBGE8z",
+      "title": "【高考干货分享】摆正学习思路，只抄分数近道！",
+      "author": "我是橙子学姐",
+      "play": 10809634,
+      "duration": "5:20",
+      "cover": "https://i2.hdslb.com/bfs/archive/00db67e4d624fbc690d27229a87637d75d9c9619.jpg"
+    },
+    "活着": {
+      "bvid": "BV1wTuUzLEEc",
+      "title": "“活着是为了像蝴蝶来又去.”|《活着Viva 》DJ版 0.85x",
+      "author": "一支yuuu",
+      "play": 1040224,
+      "duration": "2:39",
+      "cover": "https://i2.hdslb.com/bfs/archive/7ab2b7dd50826acba408c8cbae24b30f75750627.jpg"
+    },
+    "百年孤独": {
+      "bvid": "BV1GY4y1b7LH",
+      "title": "【开箱】5折《百年孤独》插图版是否翻车？买书还是正规店买啊朋友们！",
+      "author": "涂摩西",
+      "play": 11270,
+      "duration": "4:15",
+      "cover": "https://i1.hdslb.com/bfs/archive/0b505d69184136c2155f508ae1c443dad9277562.jpg"
+    },
+    "日常护肤四步法": {
+      "bvid": "BV1ni4y1y7Gz",
+      "title": "【护肤步骤】新手入门， 洗面奶/爽肤水/精华/眼霜/乳液/面霜/防晒霜应该在哪一步用",
+      "author": "GC老师",
+      "play": 1268631,
+      "duration": "4:05",
+      "cover": "https://i1.hdslb.com/bfs/archive/447401885096f204f97c4fc42ff38309d5830021.jpg"
+    },
+    "围城": {
+      "bvid": "BV1px411x7w9",
+      "title": "【有书快看】5分钟看完钱钟书的《围城》婚姻是座围城，我们每个人都身不由己",
+      "author": "有书快看",
+      "play": 87061,
+      "duration": "4:15",
+      "cover": "https://i0.hdslb.com/bfs/archive/a506387ce1d02b43c087eed66a5ac8256ebbe103.jpg"
+    },
+    "按肤质选方案": {
+      "bvid": "BV1BF41187oK",
+      "title": "15款油皮乳液面霜选购指南！清爽保湿不油腻！保湿坐标图帮你避雷选对",
+      "author": "理科生阿钰",
+      "play": 132054,
+      "duration": "7:37",
+      "cover": "https://i1.hdslb.com/bfs/archive/67515d2e1b80f31b74c759691862a7f8f4ce7072.jpg"
+    },
+    "换季护肤技巧": {
+      "bvid": "BV1cY411H7jf",
+      "title": "烂脸必看！3步紧急修护！混合皮起死回生！",
+      "author": "了以李Lucia",
+      "play": 14874,
+      "duration": "3:15",
+      "cover": "https://i2.hdslb.com/bfs/archive/4256936abbd31e7f33c4c8d26d176c73f53c44b7.jpg"
+    },
+    "平价护肤攻略": {
+      "bvid": "BV1aG4y1R7Ni",
+      "title": "All in只要一张红票子！试用三月反馈！超平价老国货护肤真实测评！",
+      "author": "你的肉垫",
+      "play": 406723,
+      "duration": "7:34",
+      "cover": "https://i1.hdslb.com/bfs/archive/1c852ceceba4f89946aa08233c115950e52bb2b0.jpg"
+    },
+    "护肤避雷指南": {
+      "bvid": "BV1wy4y1J7ee",
+      "title": "【避雷预警】千万不要贪便宜买劣质化妆品！",
+      "author": "月野hex",
+      "play": 79561,
+      "duration": "1:36",
+      "cover": "https://i0.hdslb.com/bfs/archive/5004d6c2931b37744eb25d9cefbb5695dbeb4c38.jpg"
+    },
+    "成分科普：玻色因/烟酰胺/A醇": {
+      "bvid": "BV1ku411r7GR",
+      "title": "【a醇17】a醇如何叠加其他产品｜烟酰胺｜维C｜水杨酸｜果酸｜保湿产品｜美白｜祛痘",
+      "author": "亦乘一医学博士",
+      "play": 14757,
+      "duration": "7:51",
+      "cover": "https://i1.hdslb.com/bfs/archive/fc26fb64c5dcd0cd8fd09d19356efbb541081dfd.jpg"
+    },
+    "防晒怎么选": {
+      "bvid": "BV1HDoTY3ETE",
+      "title": "防晒知识大扫盲！不想晒黑晒老！方法要正确！",
+      "author": "技术员小星星",
+      "play": 47695,
+      "duration": "19:05",
+      "cover": "https://i2.hdslb.com/bfs/archive/bf5b0234c819c02bdc90dd4af7392132f7324122.jpg"
+    },
+    "早 C 晚 A 入门": {
+      "bvid": "BV1eQ4y117PB",
+      "title": "早C晚A新手大总结⁉️｜注意事项+护肤流程",
+      "author": "我是珍珠啊_",
+      "play": 19930,
+      "duration": "4:15",
+      "cover": "https://i2.hdslb.com/bfs/archive/3e952db89c95a2f408be3d6116f1ea2933deba81.jpg"
+    },
+    "刷酸怎么选": {
+      "bvid": "BV11rjA6fEa5",
+      "title": "新青年大学习-长痘跟奖励自己真的有关系吗？",
+      "author": "猛攻の哈基mer",
+      "play": 623661,
+      "duration": "2:15",
+      "cover": "https://i1.hdslb.com/bfs/archive/07f6aa789cfb388b08f7d24d9e7683607a00c379.jpg"
+    },
+    "敏感肌急救": {
+      "bvid": "BV1oZ4y1x7ZZ",
+      "title": "10年敏感肌｜8元烂脸急救妙招！换皮级修护攻略",
+      "author": "文不叮",
+      "play": 491480,
+      "duration": "6:30",
+      "cover": "https://i0.hdslb.com/bfs/archive/fae420b54b9fb9a0d10b022ef6147f9731d7f9d2.jpg"
+    },
+    "无节食也能瘦": {
+      "bvid": "BV1P94y1j7ik",
+      "title": "瘦了30斤的小基数减肥经验分享来啦！纯饮食不运动，都是自己亲身经历过的方法！",
+      "author": "爱吃榴莲菠萝蜜",
+      "play": 72897,
+      "duration": "1:41",
+      "cover": "https://i0.hdslb.com/bfs/archive/292a07b1fcd90cbcb76bd28fbff077ad58b2850d.jpg"
+    },
+    "居家燃脂 15 分钟": {
+      "bvid": "BV1JzGw6BEFW",
+      "title": "原来把湿气祛除体重真的会一直掉！",
+      "author": "疯狂的老登2",
+      "play": 102541,
+      "duration": "3:39",
+      "cover": "https://i1.hdslb.com/bfs/archive/d37ecf3de69e55ba5dfbdf3ad8077202fd21e393.jpg"
+    },
+    "饮食搭配公式": {
+      "bvid": "BV14o4y157eU",
+      "title": "4款好吃的减脂盖饭，简单快手，低卡健康！",
+      "author": "饱饱的轻食餐",
+      "play": 331074,
+      "duration": "2:17",
+      "cover": "https://i2.hdslb.com/bfs/archive/391c4dba58d9dda3dfca4c88b1199ecd2c15d75c.jpg"
+    },
+    "提高代谢习惯": {
+      "bvid": "BV11u4y1P77W",
+      "title": "让体脂率降低的10个生活小习惯，坚持就能轻松开心瘦！",
+      "author": "减肥70斤的清风教瘦",
+      "play": 86246,
+      "duration": "3:55",
+      "cover": "https://i1.hdslb.com/bfs/archive/fc445e8c8a8dbec2e55283727283f37563e0e5b3.jpg"
+    },
+    "躲开减脂陷阱": {
+      "bvid": "BV1jA411W75E",
+      "title": "减肥成功后如何防止体重反弹？暴瘦40斤的我告诉你诀窍！（控碳低碳，体重控制）",
+      "author": "夹芯曲麒",
+      "play": 64225,
+      "duration": "7:45",
+      "cover": "https://i2.hdslb.com/bfs/archive/bef6d187bbf7285858e184eeb01c9d5eb1124d57.jpg"
+    },
+    "情绪性进食对策": {
+      "bvid": "BV16r4y1j7zD",
+      "title": "2min【饭前冥想】，吃得少而满足，优雅减肥",
+      "author": "李冉在冥想",
+      "play": 654604,
+      "duration": "2:36",
+      "cover": "https://i0.hdslb.com/bfs/archive/55cbec2b8b538fbc052c09b07ba113f1525dcdd1.jpg"
+    }
+  }
 }
