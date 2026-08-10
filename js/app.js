@@ -904,7 +904,7 @@
 
   /* ---------- PWA ---------- */
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=6").catch(() => {}));
   }
 
   /* ---------- 启动前拉取实时数据 ---------- */

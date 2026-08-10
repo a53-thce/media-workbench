@@ -1,44 +1,17 @@
-/* 自媒体创作工作台 · Service Worker（离线外壳 + 可安装） */
-const CACHE = "smwb-v5";
-const SHELL = [
-  "./",
-  "./index.html",
-  "./css/styles.css",
-  "./js/data.js",
-  "./js/app.js",
-  "./manifest.webmanifest",
-  "./assets/mascot.png",
-];
+/* 自媒体创作工作台 · Service Worker
+ * 纯透传模式：所有请求都走网络，绝不返回旧缓存。
+ * 这样每次刷新都能看到最新内容（视频卡/小宇宙等更新即时生效），
+ * 仅在完全离线时才由浏览器默认行为兜底。保留 PWA 可安装能力。 */
+const CACHE = "smwb-v6";
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
-});
+self.addEventListener("install", (e) => self.skipWaiting());
 
 self.addEventListener("activate", (e) => {
+  // 清掉历史所有缓存，避免残留旧外壳
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", (e) => {
-  const url = new URL(e.request.url);
-  // 跨域资源（B站封面图 / 播放器 iframe 等）不拦截，交给浏览器原生处理
-  if (url.origin !== self.location.origin) return;
-  // 数据/接口走网络优先，避免缓存拖住新内容
-  if (url.pathname.endsWith("data.json") || url.pathname.startsWith("/api/")) {
-    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-    return;
-  }
-  // 应用外壳：网络优先 + 回写缓存（在线时永远拿最新代码；离线才用缓存兜底）
-  if (e.request.method === "GET") {
-    e.respondWith(
-      fetch(e.request).then((res) => {
-        if (res && res.status === 200 && res.type === "basic") {
-          const cp = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, cp));
-        }
-        return res;
-      }).catch(() => caches.match(e.request))
-    );
-  }
-});
+// 不拦截任何请求：直接走默认网络行为，永远拿服务器最新文件
+self.addEventListener("fetch", (e) => { /* passthrough */ });
