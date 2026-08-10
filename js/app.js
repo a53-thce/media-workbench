@@ -835,7 +835,7 @@
   function closeCollections() { $("#collectionsDrawer").classList.remove("open"); $("#drawerScrim").classList.remove("open"); }
   $("#openCollections").addEventListener("click", () => { openCollections(); });
   $("#closeCollections").addEventListener("click", closeCollections);
-  $("#drawerScrim").addEventListener("click", closeCollections);
+  $("#drawerScrim").addEventListener("click", () => { closeCollections(); });
   $("#collectionsBody").addEventListener("click", (e) => {
     const tab = e.target.closest("[data-coltab]");
     if (tab) { collTab = tab.dataset.coltab; renderCollections(); return; }
@@ -927,5 +927,7 @@
   }
 
   /* ---------- 启动 ---------- */
-  loadData().finally(() => go("plan"));
+  loadData().finally(() => {
+    go("plan");
+  });
 })();
