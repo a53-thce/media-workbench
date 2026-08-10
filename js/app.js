@@ -406,26 +406,45 @@
   collectSection("skin", D.SKIN, { title: "title", sub: "type", body: "body", kw: "kw", intro: "护肤日常：步骤 / 肤质 / 换季 / 平价 / 避雷 / 成分，一篇看懂。" });
   collectSection("weight", D.WEIGHT, { title: "title", sub: "type", body: "body", kw: "kw", intro: "无节食 · 居家运动 · 饮食搭配 · 健康减脂，可持续才有效。" });
 
-  /* ---------- 学习模块（菜品做法，含"今日推荐料理"） ---------- */
+  /* ---------- 学习模块（菜品做法，含"今日推荐料理" + 每天随机新菜） ---------- */
+  let cookShuffleSeed = null;   // null=按日期随机；非 null=手动"换一批"的随机种子
+  function getCookFeatured() {
+    const today = new Date().toISOString().slice(0, 10);
+    return cookShuffleSeed ? D.getShuffledFoods(cookShuffleSeed, 12) : D.getDailyFoods(today, 12);
+  }
+  function onCookShuffle() { cookShuffleSeed = (Math.random() * 1e9) | 0; renderCookOnly(); }
+  function onCookReset() { cookShuffleSeed = null; renderCookOnly(); }
+  function bindCookShuffle(c) {
+    const sh = $("#cookShuffle", c); if (sh) sh.onclick = onCookShuffle;
+    const rs = $("#cookReset", c); if (rs) rs.onclick = onCookReset;
+  }
+  function renderCookOnly() {
+    const c = document.getElementById("cook");
+    if (!c) return;
+    c.innerHTML = RENDER.cook();
+    bindCookShuffle(c);
+  }
   RENDER.cook = () => {
-    const d = (D.DAILY && D.DAILY.cook) ? D.DAILY.cook : null;
-    let dailyHTML = "";
-    if (d) {
-      dailyHTML = `<div class="card cook-card daily-card">
-        <span class="daily-ribbon">🌟 今日推荐料理</span>
-        <div class="cook-head" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
-          <div><h3>${d.name}</h3><div class="meta">⏱ ${d.time} · 今日已为你展开做法</div></div>
-          <span class="cook-arrow">▴</span>
-        </div>
-        ${videoHTML(d.name)}
-        <ol class="cook-steps" style="display:block;margin:10px 0 0;padding-left:20px">${d.steps.map(s => `<li style="margin:5px 0">${s}</li>`).join("")}</ol>
-        ${platHTML(d.kw)}
+    const featured = getCookFeatured();
+    const d = featured[0];
+    const dailyHTML = `<div class="card cook-card daily-card">
+      <span class="daily-ribbon">🌟 今日推荐料理</span>
+      <div class="cook-head" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+        <div><h3>${d.name}</h3><div class="meta">⏱ ${d.time} · ${cookShuffleSeed ? "随手给你挑的" : "今日随机为你挑的"}</div></div>
+        <span class="cook-arrow">▴</span>
+      </div>
+      ${videoHTML(d.name)}
+      <ol class="cook-steps" style="display:block;margin:10px 0 0;padding-left:20px">${d.steps.map(s => `<li style="margin:5px 0">${s}</li>`).join("")}</ol>
+      ${platHTML(d.kw)}
+    </div>`;
+    const rest = featured.slice(1);
+    const bar = `<div class="cook-bar">
+        <button class="cook-shuffle" id="cookShuffle" type="button">🎲 换一批新美食</button>
+        ${cookShuffleSeed ? `<button class="cook-shuffle ghost" id="cookReset" type="button">🌞 回到今日</button>` : ""}
       </div>`;
-    }
-    const rest = d ? D.FOODS.filter(f => f !== d) : D.FOODS;
     return dailyBadge() +
-      `<p class="section-sub">零基础上手 · 家常快手美食 🍳 每道菜都配了 B站真实教程视频，点 ▶ 就能边看边学。</p>` +
-      dailyHTML +
+      `<p class="section-sub">零基础上手 · 家常快手美食 🍳 每道菜都配了 B站真实教程视频，点 ▶ 就能边看边学。今天共 ${featured.length} 道，每天自动换一批新菜。</p>` +
+      bar + dailyHTML +
       `<div class="grid">` + rest.map((f, i) => `
         <div class="card cook-card" data-i="${i}">
           <div class="cook-head" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
@@ -458,6 +477,7 @@
       const thumb = e.target.closest(".vthumb"); if (!thumb) return;
       e.preventDefault(); playVideo(thumb.closest(".vwrap"));
     });
+    bindCookShuffle(c);
   };
 
   /* ---------- 语音备忘录 ---------- */

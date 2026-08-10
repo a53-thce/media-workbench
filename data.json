@@ -548,6 +548,215 @@
         "水开后中火蒸 8 分钟焖 2 分钟",
         "淋生抽香油，滑如镜面"
       ]
+    },
+    {
+      "name": "青椒肉丝",
+      "time": "12 分钟",
+      "kw": "青椒肉丝 做法 家常菜",
+      "steps": [
+        "猪瘦肉切丝，加生抽料酒淀粉抓匀腌 10 分钟",
+        "青椒切丝，热油滑散肉丝盛出",
+        "底油下青椒大火翻炒，倒回肉丝",
+        "加生抽少许盐快速翻匀出锅"
+      ]
+    },
+    {
+      "name": "麻婆豆腐",
+      "time": "15 分钟",
+      "kw": "麻婆豆腐 做法 川菜",
+      "steps": [
+        "嫩豆腐切块，淡盐水焯一下捞出",
+        "炒香肉末，下豆瓣酱蒜末炒出红油",
+        "加开水生抽少许糖，放豆腐轻推",
+        "勾薄芡，撒花椒粉葱花，麻辣鲜香"
+      ]
+    },
+    {
+      "name": "西红柿鸡蛋汤",
+      "time": "8 分钟",
+      "kw": "西红柿鸡蛋汤 做法 快手汤",
+      "steps": [
+        "西红柿去皮切块，热油炒出汁",
+        "加水煮开，加盐调味",
+        "淋入打散蛋液成蛋花",
+        "撒葱花滴香油，暖胃开胃"
+      ]
+    },
+    {
+      "name": "酸辣土豆丝",
+      "time": "10 分钟",
+      "kw": "酸辣土豆丝 做法 快手菜",
+      "steps": [
+        "土豆切细丝，清水冲去淀粉沥干",
+        "热油爆香干辣椒蒜末",
+        "下土豆丝大火快炒，沿锅边淋醋",
+        "加盐翻炒断生，酸脆爽口"
+      ]
+    },
+    {
+      "name": "红烧肉",
+      "time": "45 分钟",
+      "kw": "红烧肉 做法 炖菜",
+      "steps": [
+        "五花肉切块冷水焯去血沫",
+        "冰糖炒糖色，下肉块裹匀",
+        "加生抽老抽姜片料酒和开水",
+        "小火炖 40 分钟收汁，油亮软糯"
+      ]
+    },
+    {
+      "name": "宫保鸡丁",
+      "time": "15 分钟",
+      "kw": "宫保鸡丁 做法 川菜",
+      "steps": [
+        "鸡腿肉切丁，加料酒淀粉腌好",
+        "调碗汁：醋糖生抽淀粉水",
+        "滑炒鸡丁盛出，爆香干辣椒花椒",
+        "倒回鸡丁和花生，淋汁翻炒，酸甜微辣"
+      ]
+    },
+    {
+      "name": "鱼香肉丝",
+      "time": "15 分钟",
+      "kw": "鱼香肉丝 做法 川菜",
+      "steps": [
+        "里脊切丝上浆，木耳胡萝卜切丝",
+        "调鱼香汁：醋糖生抽淀粉",
+        "滑炒肉丝，下配菜炒软",
+        "淋汁快速翻匀，咸甜酸辣"
+      ]
+    },
+    {
+      "name": "蒜蓉空心菜",
+      "time": "6 分钟",
+      "kw": "蒜蓉空心菜 做法 快手菜",
+      "steps": [
+        "空心菜洗净切段",
+        "热油爆香蒜末",
+        "下菜大火快炒，加盐和少许腐乳",
+        "翻炒断生即出锅，翠绿爽脆"
+      ]
+    },
+    {
+      "name": "红烧茄子",
+      "time": "15 分钟",
+      "kw": "红烧茄子 做法 家常菜",
+      "steps": [
+        "茄子切条，少油煎软盛出",
+        "爆香蒜末豆瓣酱",
+        "倒回茄子，加生抽糖少许水",
+        "焖两分钟收汁，软糯入味"
+      ]
+    },
+    {
+      "name": "糖醋里脊",
+      "time": "25 分钟",
+      "kw": "糖醋里脊 做法 家常菜",
+      "steps": [
+        "里脊切条，裹淀粉糊下锅炸定型",
+        "复炸至金黄酥脆捞出",
+        "调糖醋汁：番茄酱糖醋水淀粉熬稠",
+        "倒入里脊翻匀挂汁，外酥里嫩"
+      ]
+    },
+    {
+      "name": "回锅肉",
+      "time": "20 分钟",
+      "kw": "回锅肉 做法 川菜",
+      "steps": [
+        "五花肉整块煮熟切片",
+        "热锅少油煸炒肉片出油",
+        "下豆瓣酱蒜苗甜面酱炒香",
+        "炒至卷曲油亮，咸香下饭"
+      ]
+    },
+    {
+      "name": "蛋炒饭",
+      "time": "8 分钟",
+      "kw": "蛋炒饭 做法 快手",
+      "steps": [
+        "隔夜米饭打散，鸡蛋打散",
+        "热油倒蛋液半凝固下米饭炒散",
+        "加盐生抽葱花炒匀",
+        "粒粒分明，香气四溢"
+      ]
+    },
+    {
+      "name": "皮蛋瘦肉粥",
+      "time": "35 分钟",
+      "kw": "皮蛋瘦肉粥 做法",
+      "steps": [
+        "大米洗净加水大火煮开转小火",
+        "瘦肉切丝用盐和淀粉抓匀",
+        "粥熬稠后下肉丝和切块皮蛋",
+        "再煮 5 分钟，加盐葱花胡椒粉"
+      ]
+    },
+    {
+      "name": "西红柿打卤面",
+      "time": "20 分钟",
+      "kw": "西红柿打卤面 做法",
+      "steps": [
+        "西红柿切块炒出汁，加木耳鸡蛋",
+        "加水煮成卤，加盐生抽勾芡",
+        "面条煮熟过凉",
+        "浇卤拌匀，家常暖心"
+      ]
+    },
+    {
+      "name": "酸菜鱼",
+      "time": "30 分钟",
+      "kw": "酸菜鱼 做法 川菜",
+      "steps": [
+        "鱼片用盐淀粉抓匀，酸菜切段",
+        "炒香酸菜姜蒜，加水煮出味",
+        "下鱼片滑熟，撒花椒干辣椒",
+        "淋热油激香，酸辣开胃"
+      ]
+    },
+    {
+      "name": "红烧排骨",
+      "time": "35 分钟",
+      "kw": "红烧排骨 做法 炖菜",
+      "steps": [
+        "排骨冷水焯去血沫",
+        "冰糖炒糖色裹排骨",
+        "加生抽老抽姜片料酒和开水",
+        "小火炖 30 分钟收汁，酱香入骨"
+      ]
+    },
+    {
+      "name": "上汤娃娃菜",
+      "time": "12 分钟",
+      "kw": "上汤娃娃菜 做法",
+      "steps": [
+        "娃娃菜竖切焯水铺盘",
+        "咸蛋皮蛋切粒，蒜末爆香",
+        "加高汤煮开，放皮蛋咸蛋",
+        "浇在菜上，鲜甜清爽"
+      ]
+    },
+    {
+      "name": "地三鲜",
+      "time": "15 分钟",
+      "kw": "地三鲜 做法 东北菜",
+      "steps": [
+        "土豆茄子青椒切滚刀块",
+        "土豆茄子分别过油至软",
+        "爆香蒜末，下三鲜翻炒",
+        "调生抽糖醋汁勾芡，咸鲜下饭"
+      ]
+    },
+    {
+      "name": "白灼虾",
+      "time": "8 分钟",
+      "kw": "白灼虾 做法 海鲜",
+      "steps": [
+        "鲜虾剪去虾枪洗净",
+        "水开下姜片葱段和虾",
+        "煮 2 分钟至变红卷曲捞出",
+        "蘸生抽芥末，原汁鲜甜"
+      ]
     }
   ],
   "FOOD_VIDEOS": {
@@ -555,7 +764,7 @@
       "bvid": "BV13f42197rF",
       "title": "我在炒一种很新的番茄炒蛋🍅🥚😅",
       "author": "半梦半煮",
-      "play": 1651810,
+      "play": 1652290,
       "duration": "6:8",
       "cover": "https://i1.hdslb.com/bfs/archive/50100daf89e721387fff3d16b9ccdd218a0b0e89.jpg"
     },
@@ -563,7 +772,7 @@
       "bvid": "BV1fy4y1W7z5",
       "title": "【小高姐】蒜蓉西兰花",
       "author": "小高姐的魔法调料",
-      "play": 1402456,
+      "play": 1402910,
       "duration": "3:22",
       "cover": "https://i1.hdslb.com/bfs/archive/25c44dfaad65067bda6ab779ffa2a7fd9c5cf438.jpg"
     },
@@ -571,7 +780,7 @@
       "bvid": "BV1pJ411v7S9",
       "title": "可乐鸡翅！！好吃到都要啃骨头了，看一遍就能学会，超简单做法",
       "author": "长得像美食博主的女人",
-      "play": 7225324,
+      "play": 7227195,
       "duration": "2:15",
       "cover": "https://i2.hdslb.com/bfs/archive/70b8144b13882e621a605d3efeff6e7a91504f1a.jpg"
     },
@@ -579,7 +788,7 @@
       "bvid": "BV1vf4y1175G",
       "title": "葱油拌面在家就能轻松搞定，做法简单又美味，吃一碗真不够！",
       "author": "老饭骨",
-      "play": 904606,
+      "play": 904770,
       "duration": "7:0",
       "cover": "https://i0.hdslb.com/bfs/archive/4a6ef464ddf506bbc052a583645b28e7433d57bd.jpg"
     },
@@ -587,7 +796,7 @@
       "bvid": "BV1ct4y1H7sh",
       "title": "这才是紫菜蛋花汤的正确做法，汤鲜味美蛋花漂亮，技巧全告诉你",
       "author": "超子美食",
-      "play": 3001115,
+      "play": 3002681,
       "duration": "2:24",
       "cover": "https://i2.hdslb.com/bfs/archive/c53980bc0f9ec70cce2837af3cfe2465caa68a8c.jpg"
     },
@@ -595,7 +804,7 @@
       "bvid": "BV1dj411f7sR",
       "title": "【电饭煲生存指南】一键可做一只番茄饭+蜜汁鸡翅+香软蛋糕！",
       "author": "日食记",
-      "play": 1367599,
+      "play": 1367671,
       "duration": "3:38",
       "cover": "https://i0.hdslb.com/bfs/archive/10df926d168de7fd63946307ad1c00619932b188.jpg"
     },
@@ -603,7 +812,7 @@
       "bvid": "BV1W541117u9",
       "title": "凉拌黄瓜，切记不要直接用盐腌，大厨教你刀拍黄瓜酒店正确的做法",
       "author": "大厨阿斗",
-      "play": 160284,
+      "play": 160475,
       "duration": "3:48",
       "cover": "https://i1.hdslb.com/bfs/archive/131b2e450be4abed6ac9cfd1e67064be4ab7f3e2.jpg"
     },
@@ -619,7 +828,7 @@
       "bvid": "BV1DW411975g",
       "title": "【番茄牛腩】这个做法只有西H柿首富才有吃！",
       "author": "马壮实Hera",
-      "play": 769489,
+      "play": 769557,
       "duration": "3:34",
       "cover": "https://i1.hdslb.com/bfs/archive/59109fad96b1b94715848a0a44629469294b7afb.jpg"
     },
@@ -627,7 +836,7 @@
       "bvid": "BV1bS4y1r7jR",
       "title": "厨师长教你：“蚝油生菜”的家常做法，爽脆鲜嫩，简单易做",
       "author": "美食作家王刚R",
-      "play": 2786962,
+      "play": 2788292,
       "duration": "2:27",
       "cover": "https://i2.hdslb.com/bfs/archive/4399a69c640afd3a0948e7cfd518c7cb49575b20.jpg"
     },
@@ -635,9 +844,161 @@
       "bvid": "BV1Wt411Z7td",
       "title": "【小高姐】软嫩滑口 用科学的方法蒸出完美的鸡蛋羹",
       "author": "小高姐的魔法调料",
-      "play": 4081774,
+      "play": 4082307,
       "duration": "2:47",
       "cover": "https://i2.hdslb.com/bfs/archive/045bc61badd6e274a8932d7321f9dc9ae70bd375.jpg"
+    },
+    "青椒肉丝": {
+      "bvid": "BV1xS4y167Qe",
+      "title": "我做的“青椒肉丝”很好吃！步骤清晰详细、做法易学接地气",
+      "author": "美食强",
+      "play": 2641479,
+      "duration": "2:24",
+      "cover": "https://i1.hdslb.com/bfs/archive/25048ce03005b80b42bfafb51afd959065b7387d.jpg"
+    },
+    "麻婆豆腐": {
+      "bvid": "BV1Rs411V7i9",
+      "title": "厨师长教你：“麻婆豆腐”的正宗做法，吃的停不下来",
+      "author": "美食作家王刚R",
+      "play": 3563112,
+      "duration": "4:46",
+      "cover": "https://i1.hdslb.com/bfs/archive/1812511d8bdb3204182263ef617af5d9a8a40b59.jpg"
+    },
+    "西红柿鸡蛋汤": {
+      "bvid": "BV1dW411v7rY",
+      "title": "西红柿鸡蛋汤最好喝的做法，每人能喝2碗，秘诀原来很简单！",
+      "author": "小雄美食",
+      "play": 327478,
+      "duration": "1:21",
+      "cover": "https://i2.hdslb.com/bfs/archive/a6d4c38778c39e5e32cd00e02a5d00f9dee429e8.jpg"
+    },
+    "酸辣土豆丝": {
+      "bvid": "BV1bQ4y197E4",
+      "title": "夏天饭桌上最抢手的土豆做法：炝拌土豆丝，清脆爽口，简单又好吃",
+      "author": "随手做美食",
+      "play": 894022,
+      "duration": "1:18",
+      "cover": "https://i0.hdslb.com/bfs/archive/0716666c5460d17113d46efa9f2a44c8b03a0573.jpg"
+    },
+    "红烧肉": {
+      "bvid": "BV1Us411H7Nw",
+      "title": "厨师长教你：“红烧肉”的家常做法，肉香四溢肥而不腻",
+      "author": "美食作家王刚R",
+      "play": 6021330,
+      "duration": "4:8",
+      "cover": "https://i1.hdslb.com/bfs/archive/d592288a8bc3d60821684f21b9b04e3b4023f160.jpg"
+    },
+    "宫保鸡丁": {
+      "bvid": "BV1Xt411Z7z8",
+      "title": "厨师长教你：“宫保鸡丁”的川味正宗做法，一看就有食欲，收藏了",
+      "author": "美食作家王刚R",
+      "play": 2197220,
+      "duration": "3:42",
+      "cover": "https://i1.hdslb.com/bfs/archive/f73fa9230498822c7a6cebe7f09ac63ae3322006.jpg"
+    },
+    "鱼香肉丝": {
+      "bvid": "BV1Gs411A7Vo",
+      "title": "厨师长教你：“鱼香肉丝”的老式做法，味道很赞，先收藏了",
+      "author": "美食作家王刚R",
+      "play": 2413201,
+      "duration": "4:22",
+      "cover": "https://i2.hdslb.com/bfs/archive/8ea1c733f45e4405729e47bed80c1d26f5d50f15.jpg"
+    },
+    "蒜蓉空心菜": {
+      "bvid": "BV1Wt411f7zG",
+      "title": "厨师长教蒜蓉空心菜的家常做法，颜色翠绿不出水，讲解通俗易懂",
+      "author": "涛厨V",
+      "play": 139393,
+      "duration": "1:35",
+      "cover": "https://i1.hdslb.com/bfs/archive/e79bcb9c79d4210c7fbb698ee0b4f2a268d7175a.jpg"
+    },
+    "红烧茄子": {
+      "bvid": "BV1pw411c7fE",
+      "title": "茄子的6种做法：鱼香茄子、椒盐茄盒、红烧茄子、菊花茄子、脆皮茄子、蒲烧茄子",
+      "author": "万能工具人阿伟",
+      "play": 561532,
+      "duration": "13:38",
+      "cover": "https://i2.hdslb.com/bfs/archive/74673e58f2163303c1ba514d19d91302fb22c5c4.jpg"
+    },
+    "糖醋里脊": {
+      "bvid": "BV1Wg411L7Jx",
+      "title": "厨师长教你：“糖醋里脊”的老式经典做法，酸甜可口，小孩最爱",
+      "author": "美食作家王刚R",
+      "play": 1980600,
+      "duration": "3:23",
+      "cover": "https://i0.hdslb.com/bfs/archive/03c185c2ae7bf74fdf19b96c76dab1c21f878fba.jpg"
+    },
+    "回锅肉": {
+      "bvid": "BV1HW411c7Q2",
+      "title": "厨师长教你：“回锅肉”的正宗做法，赶快收藏了",
+      "author": "美食作家王刚R",
+      "play": 4390508,
+      "duration": "4:11",
+      "cover": "https://i0.hdslb.com/bfs/archive/531948071a0d476a886aff6fc6e6345859ee91a7.jpg"
+    },
+    "蛋炒饭": {
+      "bvid": "BV1gt411o78F",
+      "title": "厨师长教你：“蛋炒饭”的做法，里面有很多小技巧，赶紧收藏吧！",
+      "author": "美食作家王刚R",
+      "play": 9017663,
+      "duration": "3:0",
+      "cover": "https://i2.hdslb.com/bfs/archive/a2bc4e488b413e9722eab2df1202908371a95d64.jpg"
+    },
+    "皮蛋瘦肉粥": {
+      "bvid": "BV1FV4y1c77K",
+      "title": "这才是皮蛋瘦肉粥的家常做法，浓稠香滑，鲜香味美喝它养胃又解馋",
+      "author": "品味厨记",
+      "play": 725560,
+      "duration": "7:19",
+      "cover": "https://i1.hdslb.com/bfs/archive/0ac6e3a851bea52fc107969ad3b211e6f4499ee2.jpg"
+    },
+    "西红柿打卤面": {
+      "bvid": "BV1TM4y1M72B",
+      "title": "面条3种好吃做法，油泼面、炸酱面、打卤面，每一种都是美味",
+      "author": "董小厨家常菜",
+      "play": 285218,
+      "duration": "3:19",
+      "cover": "https://i2.hdslb.com/bfs/archive/7ce68617d2fce568b8ec4d8974d6c4cfef5cd3b1.jpg"
+    },
+    "酸菜鱼": {
+      "bvid": "BV15s411L7kc",
+      "title": "厨师长教你：“酸菜鱼”的正宗做法，看得口水直流",
+      "author": "美食作家王刚R",
+      "play": 3241210,
+      "duration": "7:56",
+      "cover": "https://i0.hdslb.com/bfs/archive/5a54d920c15dbe7c6687dfdaf895ff54b7abd8f3.jpg"
+    },
+    "红烧排骨": {
+      "bvid": "BV1fq4y1Q71k",
+      "title": "客人预定红烧牛排骨，满满一大盘子得卖多少钱啊？大厨只用这一招，软嫩多汁儿还有味儿。",
+      "author": "大嘴儿美食挠儿哥",
+      "play": 1946141,
+      "duration": "2:42",
+      "cover": "https://i2.hdslb.com/bfs/archive/03a704d19c055a564852a9a3fc0df78d4073f95a.jpg"
+    },
+    "上汤娃娃菜": {
+      "bvid": "BV1NK4y1e7Yj",
+      "title": "减脂餐：正经减脂版上汤娃娃菜，味道鲜美，好吃到哭！（做法简单）（这个好吃绝了）",
+      "author": "贪吃的小海豹",
+      "play": 327767,
+      "duration": "2:27",
+      "cover": "https://i0.hdslb.com/bfs/archive/6846dfc8e878a076ae962808a6f9055831a5cb3b.jpg"
+    },
+    "地三鲜": {
+      "bvid": "BV1M5411J71a",
+      "title": "给肉都不换的地三鲜做法！好吃到跺脚尖叫！搭配油面筋塞肉",
+      "author": "长得像美食博主的女人",
+      "play": 775850,
+      "duration": "3:40",
+      "cover": "https://i1.hdslb.com/bfs/archive/611733bbdda850f08cf36c74a929f498828528fe.jpg"
+    },
+    "白灼虾": {
+      "bvid": "BV1MP411y7o2",
+      "title": "大错特错的白灼虾做法",
+      "author": "记录小生活的蛋黄派",
+      "play": 4376060,
+      "duration": "1:24",
+      "cover": "https://i1.hdslb.com/bfs/archive/3d9668ba6e8bb403991adeba1fa206a97356de0b.jpg"
     }
   },
   "QUOTES": [

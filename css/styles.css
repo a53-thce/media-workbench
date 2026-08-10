@@ -92,6 +92,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 /* 今日推荐 · 每日 09:00 更新 */
 .daily-badge{display:inline-block;font-size:12px;color:var(--sage-deep);background:var(--sage-soft);padding:5px 13px;border-radius:20px;margin-bottom:12px;font-weight:600}
 .daily-card{border:2px solid var(--peach);box-shadow:0 8px 20px rgba(244,184,168,.28);position:relative;overflow:hidden}
+/* 学习模块：换一批 / 回到今日 工具条 */
+.cook-bar{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap}
+.cook-shuffle{background:var(--sage);color:#fff;border:none;padding:9px 16px;border-radius:12px;font-weight:600;font-size:14px;cursor:pointer;transition:transform .08s,background .15s}
+.cook-shuffle:hover{background:var(--sage-deep)}
+.cook-shuffle:active{transform:scale(.96)}
+.cook-shuffle.ghost{background:#fff;color:var(--sage);border:1px solid var(--sage)}
 .daily-ribbon{position:absolute;top:12px;left:-32px;transform:rotate(-45deg);background:var(--peach);color:#fff;font-size:11px;font-weight:700;padding:3px 36px;letter-spacing:1px;z-index:1}
 .platforms{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
 .platforms a{
