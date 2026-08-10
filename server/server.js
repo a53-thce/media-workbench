@@ -21,6 +21,10 @@ const PORT = process.env.PORT || 3000;
 // 兜底数据（拉取失败时回退到内置精选）
 const FALLBACK = require(DATA_JS);
 
+// B站真实视频抓取（菜谱 + 内容模块）
+const { fetchAllVideos } = require("./fetch-videos.js");
+const { fetchModuleVideos } = require("./fetch-module-videos.js");
+
 // 要抓取的播客方向（经济 / 毛选 / 女性成长 等）
 const TERMS = ["经济", "商业", "毛选", "毛泽东", "女性成长", "自我成长", "读书"];
 
@@ -73,7 +77,6 @@ function todayKey() {
 /* 学习模块：每日重新抓取 B 站真实教程视频（失败则沿用内置快照） */
 async function fetchFoodVideos() {
   try {
-    const { fetchAllVideos } = require("./fetch-videos.js");
     const names = (FALLBACK.FOODS || []).map(f => f.name);
     const out = await fetchAllVideos(names) || {};
     const ok = Object.values(out).filter(Boolean).length;
@@ -85,13 +88,33 @@ async function fetchFoodVideos() {
   }
 }
 
+/* 内容模块（播客/表达/中医/针灸/读书/护肤/体重）：每日重新抓取真实视频。
+ * podcasts 用当天实时抓到的播客列表，保证视频卡与当天的播客标题一一对应。 */
+async function fetchContentVideos(podcasts) {
+  try {
+    const out = await fetchModuleVideos(podcasts && podcasts.length ? podcasts : null) || {};
+    const ok = Object.keys(out).filter(k => out[k]).length;
+    console.log("[video] 已更新内容模块视频 " + ok + " 条");
+    return ok ? out : (FALLBACK.VIDEOS || {});
+  } catch (e) {
+    console.log("[video] 内容模块抓取失败，沿用内置快照：" + e.message);
+    return FALLBACK.VIDEOS || {};
+  }
+}
+
 async function buildData() {
-  const [podcastsRaw, foodVideos] = await Promise.all([fetchPodcasts(), fetchFoodVideos()]);
+  const podcastsRaw = await fetchPodcasts();
   const podcasts = podcastsRaw.length ? podcastsRaw : FALLBACK.PODCASTS; // 网络不可达时回退
+  const [foodVideos, contentVideos] = await Promise.all([
+    fetchFoodVideos(),
+    fetchContentVideos(podcasts),
+  ]);
   const key = todayKey();
   // 每日 09:00（本地时区）作为"今日更新"时间戳
   const t = new Date();
   const updatedAt = new Date(t.getFullYear(), t.getMonth(), t.getDate(), 9, 0, 0).toISOString();
+  // 实时抓到的新视频优先；抓不到的缺口用内置快照补齐，保证每天都有真实且稳定的视频
+  const VIDEOS = Object.assign({}, FALLBACK.VIDEOS || {}, contentVideos);
   return {
     PODCASTS: podcasts.slice(0, 12),
     EXPRESS: FALLBACK.EXPRESS,
@@ -101,8 +124,8 @@ async function buildData() {
     SKIN: FALLBACK.SKIN,
     WEIGHT: FALLBACK.WEIGHT,
     FOODS: FALLBACK.FOODS,
-    FOOD_VIDEOS: foodVideos,         // 学习模块：每道菜的 B 站真实教程视频
-    VIDEOS: FALLBACK.VIDEOS || {},   // 播客/表达/中医/针灸/读书/护肤/体重 各模块的视频卡（内置快照，稳定无需每日抓）
+    FOOD_VIDEOS: foodVideos,         // 学习模块：每道菜的 B 站真实教程视频（每日刷新）
+    VIDEOS,                          // 播客/表达/中医/针灸/读书/护肤/体重 各模块的视频卡（每日刷新真实视频）
     QUOTES: FALLBACK.QUOTES,
     DAILY: FALLBACK.getDaily(key),   // 今日推荐：表达/中医/针灸/学菜/护肤 每日 09:00 轮换
     updatedAt,
@@ -114,7 +137,8 @@ async function writeData() {
   const data = await buildData();
   fs.writeFileSync(DATA_JSON, JSON.stringify(data, null, 2), "utf8");
   const vn = Object.values(data.FOOD_VIDEOS || {}).filter(Boolean).length;
-  console.log("[data] 已更新 data.json，播客 " + data.PODCASTS.length + " 条，菜谱视频 " + vn + " 条，时间 " + data.updatedAt);
+  const cv = Object.values(data.VIDEOS || {}).filter(Boolean).length;
+  console.log("[data] 已更新 data.json，播客 " + data.PODCASTS.length + " 条，菜谱视频 " + vn + " 条，内容模块视频 " + cv + " 条，时间 " + data.updatedAt);
   return data;
 }
 
@@ -150,6 +174,7 @@ const server = http.createServer(async (req, res) => {
   if (p === "/api/data") {
     try {
       const raw = fs.readFileSync(DATA_JSON, "utf8");
+      maybeRefreshStale();   // 免费档可能错过 09:00 定时任务，数据过旧则后台补刷
       res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
       res.end(raw);
     } catch (e) {
@@ -170,7 +195,7 @@ const server = http.createServer(async (req, res) => {
   serveStatic(req, res, p);
 });
 
-/* ---------- 每日 09:00 自动刷新 ---------- */
+/* ---------- 每日 09:00 自动刷新（免费档若睡眠则错过，由 maybeRefreshStale 兜底） ---------- */
 function scheduleDaily() {
   setInterval(() => {
     const n = new Date();
@@ -178,6 +203,21 @@ function scheduleDaily() {
       writeData().catch((e) => console.error("[cron] 刷新失败", e));
     }
   }, 60 * 1000);
+}
+
+/* 数据超过 26 小时未更新（多半是免费实例睡过了 09:00）时，后台补刷一次，保证"每天都有新内容" */
+let refreshing = false;
+function maybeRefreshStale() {
+  if (refreshing) return;
+  try {
+    const j = JSON.parse(fs.readFileSync(DATA_JSON, "utf8"));
+    const updated = new Date(j.updatedAt).getTime();
+    if (Date.now() - updated > 26 * 3600 * 1000) {
+      refreshing = true;
+      console.log("[cron] 数据已超过 26h，后台补刷一次");
+      writeData().finally(() => { refreshing = false; });
+    }
+  } catch (e) { /* 忽略 */ }
 }
 
 /* ---------- 启动 ---------- */
