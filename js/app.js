@@ -109,7 +109,24 @@
 
   /* ---------- 收藏状态 ---------- */
   let collections = ls.get("collected", {});       // { key: {sec,title,sub,body} }
+  let watchlater = ls.get("watchlater", {});       // { key: {sec,title,sub} } 稍后看
   let itemIndex = {};                              // 当前板块可收藏项 { key:{sec,title,sub,body} }
+  let collTab = "fav";                             // 收藏抽屉当前标签：fav / wl
+  /* 收藏 / 稍后看 切换（菜谱卡用 cook-<菜名> 作 key，可带视频卡） */
+  function toggleStore(key, kind) {
+    const store = kind === "fav" ? collections : watchlater;
+    const name = key.replace(/^cook-/, "");
+    if (store[key]) {
+      delete store[key];
+      toast(kind === "fav" ? "已取消收藏" : "已移出稍后看 🔖");
+    } else {
+      const f = D.FOODS.find(x => x.name === name);
+      store[key] = { sec: "cook", title: name, sub: f ? (f.cuisine + " · " + f.difficulty) : "", body: "" };
+      toast(kind === "fav" ? "已收藏到专属收藏夹 ★" : "已加入稍后看 🔖");
+    }
+    ls.set(kind === "fav" ? "collected" : "watchlater", store);
+    return !!store[key];
+  }
 
   /* ---------- 导航 ---------- */
   const navEl = $("#nav");
@@ -409,17 +426,43 @@
   /* ---------- 学习模块（菜品做法，含"今日推荐料理" + 每天随机新菜 + 加载更多） ---------- */
   let cookShuffleSeed = null;   // null=按日期随机；非 null=手动"换一批"的随机种子
   let cookShown = 18;           // 当前已展示的"非推荐"菜数量
-  function getCookFeatured() {
-    const today = new Date().toISOString().slice(0, 10);
-    const full = D.FOODS.length;
-    return cookShuffleSeed ? D.getShuffledFoods(cookShuffleSeed, full) : D.getDailyFoods(today, full);
+  let cookCuisine = "全部";     // 菜系筛选
+  let cookDiff = "全部";        // 难度筛选
+  // 本地确定性打乱（与 data.js 解耦，便于先筛选再洗牌）
+  function localShuffle(arr, seed) {
+    let s = (seed >>> 0) || 1;
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      const j = s % (i + 1);
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function getCookPool() {
+    let pool = D.FOODS;
+    if (cookCuisine !== "全部") pool = pool.filter(f => f.cuisine === cookCuisine);
+    if (cookDiff !== "全部") pool = pool.filter(f => f.difficulty === cookDiff);
+    if (!pool.length) return [];
+    const todayN = parseInt(new Date().toISOString().slice(0, 10).replace(/-/g, ""), 10);
+    const seed = cookShuffleSeed != null ? cookShuffleSeed : todayN;
+    return localShuffle(pool, seed);
+  }
+  function cookFavHTML(name) {
+    const fk = "cook-" + name;
+    const onFav = !!collections[fk];
+    const onWl = !!watchlater[fk];
+    return `<div class="cook-acts">
+      <button class="act-btn fav ${onFav ? "on" : ""}" data-fav="${fk}" title="收藏">${onFav ? "★" : "☆"}</button>
+      <button class="act-btn wl ${onWl ? "on" : ""}" data-wl="${fk}" title="稍后看">${onWl ? "🔖" : "🕘"}</button>
+    </div>`;
   }
   function cookDailyHTML(d) {
     return `<div class="card cook-card daily-card">
       <span class="daily-ribbon">🌟 今日推荐料理</span>
       <div class="cook-head" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
-        <div><h3>${d.name}</h3><div class="meta">⏱ ${d.time} · ${cookShuffleSeed ? "随手给你挑的" : "今日随机为你挑的"}</div></div>
-        <span class="cook-arrow">▴</span>
+        <div><h3>${d.name}</h3><div class="meta">⏱ ${d.time} · ${d.cuisine} · ${d.difficulty}</div></div>
+        <div class="cook-head-right">${cookFavHTML(d.name)}<span class="cook-arrow">▴</span></div>
       </div>
       ${videoHTML(d.name)}
       <ol class="cook-steps" style="display:block;margin:10px 0 0;padding-left:20px">${d.steps.map(s => `<li style="margin:5px 0">${s}</li>`).join("")}</ol>
@@ -429,8 +472,8 @@
   function cookCardHTML(f, i) {
     return `<div class="card cook-card" data-i="${i}">
       <div class="cook-head" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
-        <div><h3>${f.name}</h3><div class="meta">⏱ ${f.time} · 快手菜</div></div>
-        <span class="cook-arrow">▾</span>
+        <div><h3>${f.name}</h3><div class="meta">⏱ ${f.time} · ${f.cuisine} · ${f.difficulty}</div></div>
+        <div class="cook-head-right">${cookFavHTML(f.name)}<span class="cook-arrow">▾</span></div>
       </div>
       ${videoHTML(f.name)}
       <ol class="cook-steps" style="display:none;margin:10px 0 0;padding-left:20px">${f.steps.map(s => `<li style="margin:5px 0">${s}</li>`).join("")}</ol>
@@ -442,7 +485,7 @@
   function onCookLoadMore() {
     const c = document.getElementById("cook"); if (!c) return;
     const grid = $("#cookGrid", c); if (!grid) return;
-    const featured = getCookFeatured();
+    const featured = getCookPool();
     const start = 1 + cookShown;
     cookShown += 18;
     const end = Math.min(1 + cookShown, featured.length);
@@ -471,30 +514,48 @@
     bindCookShuffle(c);
   }
   RENDER.cook = () => {
-    const featured = getCookFeatured();
+    const featured = getCookPool();
     const d = featured[0];
     const rest = featured.slice(1, 1 + cookShown);
     const hasMore = (1 + cookShown) < featured.length;
+    const cuisines = D.CUISINES || ["全部"];
+    const diffs = D.DIFFICULTIES || ["全部"];
+    const filterBar = `<div class="cook-filters">
+      <div class="filter-row"><span class="filter-label">菜系</span>${cuisines.map(c => `<button class="chip ${cookCuisine === c ? "on" : ""}" data-cuisine="${c}">${c}</button>`).join("")}</div>
+      <div class="filter-row"><span class="filter-label">难度</span>${diffs.map(x => `<button class="chip ${cookDiff === x ? "on" : ""}" data-diff="${x}">${x}</button>`).join("")}</div>
+    </div>`;
     const bar = `<div class="cook-bar">
         <button class="cook-shuffle" id="cookShuffle" type="button">🎲 换一批新美食</button>
         ${cookShuffleSeed ? `<button class="cook-shuffle ghost" id="cookReset" type="button">🌞 回到今日</button>` : ""}
       </div>`;
+    const gridArea = d
+      ? (cookDailyHTML(d) + `<div class="grid" id="cookGrid">` + rest.map((f, i) => cookCardHTML(f, i)).join("") + `</div>`)
+      : `<p class="empty-tip">这个筛选组合下暂时没有菜谱，换个菜系或难度试试～</p>`;
     const moreBar = hasMore
       ? `<div class="cook-more"><button class="cook-loadmore" id="cookMore" type="button">⬇ 加载更多美食（还有 ${featured.length - 1 - cookShown} 道）</button></div>`
       : `<p class="section-sub" style="text-align:center;margin:16px 0">已经到底啦，共 ${featured.length} 道美食 🍽</p>`;
     return dailyBadge() +
-      `<p class="section-sub">零基础上手 · 家常快手美食 🍳 每道菜都配了 B站真实教程视频，点 ▶ 就能边看边学。今日共 ${featured.length} 道，已显示 ${rest.length + 1} 道。</p>` +
-      bar + cookDailyHTML(d) +
-      `<div class="grid" id="cookGrid">` + rest.map((f, i) => cookCardHTML(f, i)).join("") + `</div>` + moreBar;
+      `<p class="section-sub">零基础上手 · 家常快手美食 🍳 每道菜都配了 B站真实教程视频，点 ▶ 就能边看边学。筛选后共 ${featured.length} 道，已显示 ${rest.length + 1} 道。</p>` +
+      bar + filterBar + gridArea + moreBar;
   };
   BIND.cook = (c) => {
     c.addEventListener("click", (e) => {
-      // 1) 点封面 → 就地播放视频
+      // 0) 筛选 chips
+      const cu = e.target.closest("[data-cuisine]");
+      if (cu) { cookCuisine = cu.dataset.cuisine; cookShown = 18; renderCookOnly(); return; }
+      const df = e.target.closest("[data-diff]");
+      if (df) { cookDiff = df.dataset.diff; cookShown = 18; renderCookOnly(); return; }
+      // 1) 收藏 / 稍后看 按钮
+      const fb = e.target.closest("[data-fav]");
+      if (fb) { const on = toggleStore(fb.dataset.fav, "fav"); fb.classList.toggle("on", on); fb.textContent = on ? "★" : "☆"; return; }
+      const wb = e.target.closest("[data-wl]");
+      if (wb) { const on = toggleStore(wb.dataset.wl, "wl"); wb.classList.toggle("on", on); wb.textContent = on ? "🔖" : "🕘"; return; }
+      // 2) 点封面 → 就地播放视频
       const thumb = e.target.closest(".vthumb");
       if (thumb) { playVideo(thumb.closest(".vwrap")); return; }
-      // 2) 点视频区其它地方（如 B站链接）→ 不触发折叠
+      // 3) 点视频区其它地方（如 B站链接）→ 不触发折叠
       if (e.target.closest(".vwrap")) return;
-      // 3) 点标题栏 → 展开/收起做法
+      // 4) 点标题栏 → 展开/收起做法
       const head = e.target.closest(".cook-head"); if (!head) return;
       const card = head.closest(".cook-card");
       const ol = $(".cook-steps", card); const ar = $(".cook-arrow", card);
@@ -729,16 +790,44 @@
   };
 
   /* ---------- 收藏抽屉 ---------- */
+  function cookColVideo(key) {
+    const name = key.replace(/^cook-/, "");
+    const f = D.FOODS.find(x => x.name === name);
+    return f ? videoHTML(f.name) : "";
+  }
   function renderCollections() {
     const body = $("#collectionsBody");
-    const keys = Object.keys(collections);
-    if (!keys.length) { body.innerHTML = `<p class="empty-tip">还没有收藏哦～<br/>在任意养生 / 护肤 / 读书卡片上点 ☆ 即可加入这里。</p>`; return; }
-    body.innerHTML = keys.map(k => { const it = collections[k]; return `<div class="col-item">
-      <div class="ct">${it.title}</div>
-      ${it.sub ? `<div class="meta" style="font-size:11px;color:var(--ink-soft)">${it.sub}</div>` : ""}
-      <div class="cs">${it.body}</div>
-      <span class="cdel" data-coldel="${k}">移除</span>
-    </div>`; }).join("");
+    const favKeys = Object.keys(collections);
+    const wlKeys = Object.keys(watchlater);
+    const tabs = `<div class="col-tabs">
+      <button class="col-tab ${collTab === "fav" ? "on" : ""}" data-coltab="fav">★ 收藏 ${favKeys.length}</button>
+      <button class="col-tab ${collTab === "wl" ? "on" : ""}" data-coltab="wl">🔖 稍后看 ${wlKeys.length}</button>
+    </div>`;
+    if (collTab === "fav") {
+      if (!favKeys.length) { body.innerHTML = tabs + `<p class="empty-tip">还没有收藏哦～<br/>在任意卡片上点 ☆ 即可加入这里。</p>`; return; }
+      body.innerHTML = tabs + favKeys.map(k => {
+        const it = collections[k];
+        const vid = k.startsWith("cook-") ? cookColVideo(k) : "";
+        return `<div class="col-item">
+          <div class="ct">${it.title}</div>
+          ${it.sub ? `<div class="meta" style="font-size:11px;color:var(--ink-soft)">${it.sub}</div>` : ""}
+          ${vid}
+          <span class="cdel" data-coldel="${k}">移除</span>
+        </div>`;
+      }).join("");
+    } else {
+      if (!wlKeys.length) { body.innerHTML = tabs + `<p class="empty-tip">稍后看列表是空的～<br/>在菜谱卡上点 🕘 即可加入，留着以后慢慢学。</p>`; return; }
+      body.innerHTML = tabs + wlKeys.map(k => {
+        const it = watchlater[k];
+        const vid = k.startsWith("cook-") ? cookColVideo(k) : "";
+        return `<div class="col-item">
+          <div class="ct">${it.title}</div>
+          ${it.sub ? `<div class="meta" style="font-size:11px;color:var(--ink-soft)">${it.sub}</div>` : ""}
+          ${vid}
+          <span class="cdel" data-wldel="${k}">移除</span>
+        </div>`;
+      }).join("");
+    }
   }
   function openCollections() { renderCollections(); $("#collectionsDrawer").classList.add("open"); $("#drawerScrim").classList.add("open"); }
   function closeCollections() { $("#collectionsDrawer").classList.remove("open"); $("#drawerScrim").classList.remove("open"); }
@@ -746,8 +835,14 @@
   $("#closeCollections").addEventListener("click", closeCollections);
   $("#drawerScrim").addEventListener("click", closeCollections);
   $("#collectionsBody").addEventListener("click", (e) => {
-    const d = e.target.closest("[data-coldel]"); if (!d) return;
-    delete collections[d.dataset.coldel]; ls.set("collected", collections); renderCollections(); toast("已移除收藏");
+    const tab = e.target.closest("[data-coltab]");
+    if (tab) { collTab = tab.dataset.coltab; renderCollections(); return; }
+    const tb = e.target.closest(".vthumb");
+    if (tb) { playVideo(tb.closest(".vwrap")); return; }
+    const d = e.target.closest("[data-coldel]");
+    if (d) { delete collections[d.dataset.coldel]; ls.set("collected", collections); renderCollections(); toast("已移除收藏"); return; }
+    const w = e.target.closest("[data-wldel]");
+    if (w) { delete watchlater[w.dataset.wldel]; ls.set("watchlater", watchlater); renderCollections(); toast("已移出稍后看"); }
   });
 
   /* ---------- 侧栏移动端 ---------- */

@@ -73,16 +73,11 @@ function todayKey() {
 /* 学习模块：每日重新抓取 B 站真实教程视频（失败则沿用内置快照） */
 async function fetchFoodVideos() {
   try {
-    const { getCookie, fetchDishVideo } = require("./fetch-videos.js");
-    const cookie = await getCookie();
-    const out = {};
-    for (const f of FALLBACK.FOODS) {
-      const v = await fetchDishVideo(f.name, cookie);
-      out[f.name] = v || (FALLBACK.FOOD_VIDEOS || {})[f.name] || null;
-      await new Promise(r => setTimeout(r, 500));
-    }
+    const { fetchAllVideos } = require("./fetch-videos.js");
+    const names = (FALLBACK.FOODS || []).map(f => f.name);
+    const out = await fetchAllVideos(names) || {};
     const ok = Object.values(out).filter(Boolean).length;
-    console.log("[video] 已更新菜谱视频 " + ok + "/" + FALLBACK.FOODS.length + " 条");
+    console.log("[video] 已更新菜谱视频 " + ok + "/" + names.length + " 条");
     return ok ? out : (FALLBACK.FOOD_VIDEOS || {});
   } catch (e) {
     console.log("[video] 抓取失败，沿用内置快照：" + e.message);

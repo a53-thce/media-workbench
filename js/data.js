@@ -285,8 +285,42 @@ const DISH_LIST = [
   /* —— 甜品/糖水 —— */
   ["红豆沙","甜","40 分钟"],["绿豆沙","甜","40 分钟"],["酒酿圆子","甜","20 分钟"],["冰糖雪梨","甜","30 分钟"],["姜汁撞奶","甜","15 分钟"],["双皮奶","甜","30 分钟"],["芒果西米露","甜","25 分钟"],["芋圆","甜","30 分钟"],["仙草冻","甜","20 分钟"],["红豆双皮奶","甜","30 分钟"],["杨枝甘露","甜","30 分钟"],["糖不甩","甜","20 分钟"],["南瓜饼","甜","25 分钟"],["红豆糕","甜","40 分钟"],["绿豆糕","甜","40 分钟"],["马蹄糕","甜","40 分钟"],["椰汁西米露","甜","25 分钟"],["冰糖银耳雪梨","甜","40 分钟"],["龟苓膏","甜","20 分钟"],["芝麻糊","甜","30 分钟"],["杏仁糊","甜","30 分钟"],["花生糊","甜","30 分钟"],["红豆冰","甜","15 分钟"],["芒果班戟","甜","30 分钟"],["榴莲千层","甜","40 分钟"],["西米露","甜","25 分钟"],["椰汁马蹄爽","甜","20 分钟"],["陈皮红豆沙","甜","45 分钟"],["莲子百合羹","甜","40 分钟"],["桂花酒酿","甜","20 分钟"],["酒酿蛋","甜","20 分钟"],["桃胶雪燕","甜","50 分钟"],["皂角米羹","甜","50 分钟"],["红糖糍粑","甜","25 分钟"],["炸鲜奶","甜","30 分钟"],["拔丝地瓜","甜","30 分钟"],["糖藕","甜","40 分钟"],["桂花糖藕","甜","40 分钟"],["蜜汁山药","甜","25 分钟"],["拔丝香蕉","甜","30 分钟"],
 ];
-const FOODS_EXTRA = DISH_LIST.map(([name, cat, time]) => ({ name, time, kw: name + " 做法 家常菜", steps: STEPS_TPL[cat] || STEPS_TPL["炒"] }));
+const FOODS_EXTRA = DISH_LIST.map(([name, cat, time]) => ({ name, time, cat, kw: name + " 做法 家常菜", steps: STEPS_TPL[cat] || STEPS_TPL["炒"] }));
+
+/* ---------- 菜系 / 难度推导（学习模块「菜系/难度」筛选用） ---------- */
+const CUISINE_RULES = [
+  { re: /(麻婆|回锅|水煮|宫保|鱼香|夫妻肺片|口水鸡|辣子|毛血旺|酸菜鱼|火锅|担担|钵钵|麻辣|川香|樟茶|蚂蚁上树|辣白菜|香辣|麻辣香锅|酸辣|干煸|辣子鸡|水煮鱼|水煮肉片)/, c: "川菜" },
+  { re: /(白灼|煲|烧鹅|叉烧|豉汁|虾饺|肠粉|早茶|老火|清蒸|盐焗|脆皮|广式|粤式|啫啫|砂锅|白切鸡|糖藕|桂花糖藕|糖水|蜜汁)/, c: "粤菜" },
+  { re: /(糖醋|红烧|清炖|狮子头|蟹粉|煮干丝|文思|松鼠鳜鱼|淮扬|冰糖)/, c: "苏菜" },
+  { re: /(葱烧|九转|糖醋鲤|把子肉|德州扒鸡|鲁式|葱爆|油焖)/, c: "鲁菜" },
+  { re: /(西湖|龙井|东坡|宁波|醉|花雕|干炸响铃|宋嫂|片儿川)/, c: "浙菜" },
+  { re: /(佛跳墙|荔枝肉|醉糟|红糟|海蛎|蚵|沙茶|闽式)/, c: "闽菜" },
+  { re: /(剁椒|腊味合蒸|东安|永州|组庵|湘西|湘式|小炒黄|擂辣椒|剁椒蒸鱼头)/, c: "湘菜" },
+  { re: /(臭鳜鱼|毛豆腐|胡适|徽式|火腿炖)/, c: "徽菜" },
+  { re: /(地三鲜|锅包肉|酸菜|东北|猪肉炖粉条|杀猪菜|乱炖|尖椒炒肉|腊肉|酸豆角)/, c: "东北菜" },
+  { re: /(意面|披萨|沙拉|牛排|咖喱|汉堡|吐司|西式|提拉米苏|帕斯塔|芝士|寿司|紫菜包饭|蛋包饭|咖喱饭|咖喱炒饭)/, c: "西式" },
+];
+function cuisineOf(name) {
+  for (const r of CUISINE_RULES) if (r.re.test(name)) return r.c;
+  return "家常菜";
+}
+/* 难度：凉拌/清蒸最易；炖煮烧卤偏难；其余按时长分级 */
+function difficultyOf(name, time) {
+  const m = (String(time).match(/(\d+)/) || [0, 30])[1] | 0;
+  if (/凉拌|拍黄瓜|拌/.test(name)) return "简单";
+  if (/蒸/.test(name)) return m <= 20 ? "简单" : "中等";
+  if (/汤|煲|羹|粥|炖/.test(name)) return m <= 15 ? "简单" : (m <= 40 ? "中等" : "进阶");
+  if (/炒/.test(name)) return m <= 12 ? "简单" : (m <= 20 ? "中等" : "进阶");
+  if (/烧|焖|煮|卤|烤/.test(name)) return m <= 25 ? "中等" : "进阶";
+  if (/甜|糖水|沙|糕|糊|冻|露|班戟|千层|糍粑|鲜奶|芋圆|仙草|酒酿|双皮奶|雪梨|雪燕/.test(name)) return m <= 15 ? "简单" : (m <= 40 ? "中等" : "进阶");
+  return m <= 15 ? "简单" : (m <= 40 ? "中等" : "进阶");
+}
+const CUISINES = ["全部", "川菜", "粤菜", "鲁菜", "苏菜", "浙菜", "闽菜", "湘菜", "徽菜", "东北菜", "西式", "家常菜"];
+const DIFFICULTIES = ["全部", "简单", "中等", "进阶"];
+
 const FOODS = FOODS_BASE.concat(FOODS_EXTRA);
+/* 为每道菜补充 菜系 / 难度（无需手写几百条，按菜名关键词 + 耗时推导） */
+FOODS.forEach(f => { f.cuisine = cuisineOf(f.name); f.difficulty = difficultyOf(f.name, f.time); });
 
 /* ---------- 按日期轮换的"每日推荐" ---------- */
 function dayOfYear(d) {
@@ -3610,5 +3644,5 @@ const FOOD_VIDEOS = {
   }
 };
 
-if (typeof window !== "undefined") { window.DATA = { NAV, QUOTES, PODCASTS, EXPRESS, TCM, ACUP, BOOKS, SKIN, WEIGHT, FOODS, FOOD_VIDEOS, getDaily, getShuffledFoods, getDailyFoods }; }
-if (typeof module !== "undefined") { module.exports = { NAV, QUOTES, PODCASTS, EXPRESS, TCM, ACUP, BOOKS, SKIN, WEIGHT, FOODS, FOOD_VIDEOS, getDaily, getShuffledFoods, getDailyFoods }; }
+if (typeof window !== "undefined") { window.DATA = { NAV, QUOTES, PODCASTS, EXPRESS, TCM, ACUP, BOOKS, SKIN, WEIGHT, FOODS, FOOD_VIDEOS, CUISINES, DIFFICULTIES, getDaily, getShuffledFoods, getDailyFoods }; }
+if (typeof module !== "undefined") { module.exports = { NAV, QUOTES, PODCASTS, EXPRESS, TCM, ACUP, BOOKS, SKIN, WEIGHT, FOODS, FOOD_VIDEOS, CUISINES, DIFFICULTIES, getDaily, getShuffledFoods, getDailyFoods }; }

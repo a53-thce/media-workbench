@@ -7,6 +7,7 @@ package-lock.json
 .DS_Store
 *.local
 .workbuddy/
+refresh.log
 
 # 运行时生成的大文件（服务端会重新抓取，仓库里只留兜底快照即可）
 # data.json / videos.snapshot.json 保留，用作首次加载兜底
