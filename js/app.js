@@ -428,6 +428,7 @@
   let cookShown = 18;           // 当前已展示的"非推荐"菜数量
   let cookCuisine = "全部";     // 菜系筛选
   let cookDiff = "全部";        // 难度筛选
+  let cookEl = null;           // 当前 #content 容器引用（mount 时由 BIND.cook 赋值，供 renderCookOnly/onCookLoadMore 使用）
   // 本地确定性打乱（与 data.js 解耦，便于先筛选再洗牌）
   function localShuffle(arr, seed) {
     let s = (seed >>> 0) || 1;
@@ -483,7 +484,7 @@
   function onCookShuffle() { cookShuffleSeed = (Math.random() * 1e9) | 0; cookShown = 18; renderCookOnly(); }
   function onCookReset() { cookShuffleSeed = null; cookShown = 18; renderCookOnly(); }
   function onCookLoadMore() {
-    const c = document.getElementById("cook"); if (!c) return;
+    const c = cookEl; if (!c) return;
     const grid = $("#cookGrid", c); if (!grid) return;
     const featured = getCookPool();
     const start = 1 + cookShown;
@@ -508,7 +509,7 @@
     const lm = $("#cookMore", c); if (lm) lm.onclick = onCookLoadMore;
   }
   function renderCookOnly() {
-    const c = document.getElementById("cook");
+    const c = cookEl;
     if (!c) return;
     c.innerHTML = RENDER.cook();
     bindCookShuffle(c);
@@ -539,6 +540,7 @@
       bar + filterBar + gridArea + moreBar;
   };
   BIND.cook = (c) => {
+    cookEl = c;   // 缓存当前 #content 容器（RENDER.cook 输出直接进它，没有 id="cook" 包裹层）
     c.addEventListener("click", (e) => {
       // 0) 筛选 chips
       const cu = e.target.closest("[data-cuisine]");
