@@ -315,12 +315,21 @@ function difficultyOf(name, time) {
   if (/甜|糖水|沙|糕|糊|冻|露|班戟|千层|糍粑|鲜奶|芋圆|仙草|酒酿|双皮奶|雪梨|雪燕/.test(name)) return m <= 15 ? "简单" : (m <= 40 ? "中等" : "进阶");
   return m <= 15 ? "简单" : (m <= 40 ? "中等" : "进阶");
 }
-const CUISINES = ["全部", "川菜", "粤菜", "鲁菜", "苏菜", "浙菜", "闽菜", "湘菜", "徽菜", "东北菜", "西式", "家常菜"];
+const CUISINES = ["全部", "川菜", "粤菜", "鲁菜", "苏菜", "浙菜", "闽菜", "湘菜", "徽菜", "东北菜", "西式", "家常菜", "面食"];
 const DIFFICULTIES = ["全部", "简单", "中等", "进阶"];
 
-const FOODS = FOODS_BASE.concat(FOODS_EXTRA);
+const FOODS_NOODLE = [
+  { name: "挂面", time: "12 分钟", cat: "面", kw: "挂面 做法 家常面食 汤面",
+    steps: ["水开下挂面煮 3 分钟至无白芯捞出", "碗里放生抽、香油、葱花，冲入面汤", "放入挂面，铺西红柿鸡蛋或青菜", "连汤带面，暖胃快手一餐"] },
+  { name: "家常汤面", time: "15 分钟", cat: "面", kw: "家常汤面 做法 面食 快手",
+    steps: ["热油爆香葱蒜，加水煮开做汤底", "下青菜、香菇稍煮调味", "放入煮熟的面条", "连汤带面盛出，家常暖心"] },
+];
+const FOODS = FOODS_BASE.concat(FOODS_EXTRA, FOODS_NOODLE);
 /* 为每道菜补充 菜系 / 难度（无需手写几百条，按菜名关键词 + 耗时推导） */
 FOODS.forEach(f => { f.cuisine = cuisineOf(f.name); f.difficulty = difficultyOf(f.name, f.time); });
+/* 面食归类：把面条/拌面类统一归到新增的「面食」菜系（含已有的葱油拌面） */
+const NOODLE_NAMES = new Set(["挂面", "炒面", "家常汤面", "阳春面", "炸酱面", "葱油拌面"]);
+FOODS.forEach(f => { if (NOODLE_NAMES.has(f.name)) f.cuisine = "面食"; });
 
 /* ---------- 按日期轮换的"每日推荐" ---------- */
 function dayOfYear(d) {
@@ -370,6 +379,13 @@ function getDailyFoods(dateKey, count) {
 
 /* ===== 学习模块 · B站真实教程视频快照（后端每日 09:00 刷新；静态版用此内置快照） ===== */
 const FOOD_VIDEOS = {
+  "挂面": { "bvid": "BV1mu411y7CJ", "title": "6种挂面，一看就会！", "author": "一人厨", "play": 982780, "duration": "4:07", "cover": "https://i2.hdslb.com/bfs/archive/c490db65bc0f6919724d972d5a0bd36c78102f39.jpg" },
+  "炒面": { "bvid": "BV1aG4y1P7s6", "title": "炒面很多人第一步就错了，难怪粘锅成坨不入味，大厨教你正确做法，炒之前多做一步", "author": "大厨阿斗", "play": 633737, "duration": "4:31", "cover": "https://i0.hdslb.com/bfs/archive/1d508ec1329fe089715c06117d8fb580c376dace.jpg" },
+  "家常汤面": { "bvid": "BV1Ph411J7zJ", "title": "1块钱就能做好的清汤面，没钱也可以好好吃饭！", "author": "阿林吃土", "play": 7912609, "duration": "3:09", "cover": "https://i1.hdslb.com/bfs/archive/4a57a94675840004c000fc8d86e1fdbf9a892f1f.jpg" },
+  "阳春面": { "bvid": "BV1XVXjBAEPF", "title": "懒人早餐天花板！5分钟阳春面，汤鲜味美，面条爽滑，营养又暖胃！", "author": "天天相见厨房阿鹏", "play": 241889, "duration": "6:04", "cover": "https://i2.hdslb.com/bfs/archive/c99b3e9cabe9f686004d4b9266cf094c7dfe2919.jpg" },
+  "炸酱面": { "bvid": "BV1Gi421a7di", "title": "【炸酱面的酱】究竟怎么熬！保姆级教程，精确讲解。", "author": "村驴", "play": 1032720, "duration": "2:20", "cover": "https://i2.hdslb.com/bfs/archive/63027fc72a3f0a838739ac7cfb806f75ff3d8f3e.jpg" },
+  "葱油拌面": { "bvid": "BV1TgbGzKEiQ", "title": "【做一次一个月的早餐都有着落了，巨香不苦的葱油拌面】", "author": "村驴", "play": 1355438, "duration": "3:11", "cover": "https://i1.hdslb.com/bfs/archive/3e425b99c7de659a0474284a98d97b606c23996d.jpg" },
+
   "番茄炒蛋": {
     "bvid": "BV1MfpwzcEKA",
     "title": "番茄炒蛋，记住一个关键点，怎么炒都好吃",
